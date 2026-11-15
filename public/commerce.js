@@ -11,7 +11,7 @@
   const say = (element, text) => { if (element) element.textContent = text; };
   const setHidden = (element, hidden) => { if (element) element.hidden = hidden; };
   const preview = ['1','approved'].includes(query.get('preview'));
-  const providerPrefix={PromissePay:'osukp1_',BetterSell:'osukb1_'}[settings.provider];
+  const providerPrefix={PromissePay:'osukp1_',BetterSell:'osukb1_',BukioPay:'osuku1_',PurinCash:'osukr1_'}[settings.provider];
   const activeProviderToken = value => !!core.token(value) && (!providerPrefix || value.startsWith(providerPrefix));
   const previousAccessKey = 'osuk-previous-purchase-accesses';
   function rememberPreviousAccess(token) {
@@ -106,8 +106,8 @@
       if (image) { setHidden(image, !pix?.qrCodeBase64); if (pix?.qrCodeBase64) image.src = pix.qrCodeBase64; else image.removeAttribute('src'); }
       say($('#pix-instructions'), pix?.qrCodeBase64 ? 'Escaneie o QR Code ou copie o código no aplicativo do seu banco.' : 'Copie o código e escolha Pix copia e cola no aplicativo do seu banco.');
       say($('#pix-copy-feedback'), '');
-      say($('#pix-total'),pix?.payerCoversFee?(pix.paymentAmountCents!==null?'Total no banco: '+core.money(pix.paymentAmountCents)+'. A taxa da carteira está incluída neste total.':'A taxa da carteira é paga pelo comprador. Confira o total no aplicativo do banco antes de confirmar.'):'');
-      setHidden($('#pix-total'),!pix?.payerCoversFee);
+      say($('#pix-total'),pix&&pix.paymentAmountCents!==null?'Total a pagar: '+core.money(pix.paymentAmountCents)+(pix.payerCoversFee?'. A taxa do Pix está incluída neste total.':'.'):pix?.payerCoversFee?'A taxa do Pix é paga pelo comprador. Confira o total no aplicativo do banco antes de confirmar.':'');
+      setHidden($('#pix-total'),!pix||(!pix.payerCoversFee&&pix.paymentAmountCents===null));
       say($('#pix-expiry'), pix ? 'Código válido até ' + new Date(pix.expiresAt).toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) + ' (horário de Brasília).' : '');
     }
     $('#pix-copy')?.addEventListener('click', async () => {
@@ -121,7 +121,7 @@
       if (order.pack !== id) { lastPaymentStatus = 'different-pack'; return; }
       const firstApproval = order.status === 'approved' && lastPaymentStatus !== 'approved';
       verifiedPaymentOrder = sample ? null : order; lastPaymentStatus = order.status;
-      const retryDraft=settings.provider==='BetterSell'&&order.lookupPending===true;
+      const retryDraft=['BetterSell','BukioPay'].includes(settings.provider)&&order.lookupPending===true;
       quote(); setHidden($('.payment-form-panel'), !retryDraft); setHidden(panel, false);
       setHidden($('#delivery-preview'), true); setHidden($('#payment-result-preview'), !sample);
       $('#payment-refresh').disabled = sample;
@@ -147,7 +147,7 @@
       renderPix(order.pix);
       if (order.pix) say($('#payment-result-description'), 'Pague pelo código abaixo. Esta página acompanha a confirmação e libera seu pack automaticamente.');
       else if (order.lookupPending) {
-        if(settings.provider==='PromissePay') {
+        if(['PromissePay','PurinCash'].includes(settings.provider)) {
           say($('#payment-result-status'),'TENTATIVA NÃO CONFIRMADA');
           say($('#payment-result-title'),'Vamos conferir sua tentativa.');
           say($('#payment-result-description'),'Esta tentativa não tem um Pix confirmado. Peça ao suporte no Discord para conferir a cobrança antes de começar outra compra.');
@@ -156,7 +156,7 @@
           lastPaymentStatus='draft';
           say($('#payment-result-status'),'RECUPERAR TENTATIVA');
           say($('#payment-result-title'),'Continue com o mesmo e-mail.');
-          say($('#payment-result-description'),'Preencha o mesmo e-mail e clique em Gerar QR Code Pix. A BetterSell recupera a mesma cobrança, sem criar outra para esta tentativa.');
+          say($('#payment-result-description'),'Preencha o mesmo e-mail e clique em Gerar QR Code Pix. A tentativa mantém a mesma identificação para recuperar sua cobrança.');
         } else say($('#payment-result-description'), 'Estamos recuperando sua cobrança. Aguarde e use “Atualizar pagamento”. Se o Pix não aparecer, fale no Discord antes de iniciar outro pedido.');
       }
       setHidden(accessButton, !approved);
@@ -195,7 +195,7 @@
     if (query.get('preview') === 'approved') showPaymentOrder({ pack:id, amountCents:core.quote(id,config.promotion).cents, status:'approved' }, true);
     else if (base && access) checkPayment();
     let submitting = false, attemptKey = '', attemptFingerprint = '', preparedAttempt = null;
-    const attemptStorageKey = 'osuk-pix-attempt-' + id + ({PromissePay:'-promissepay',BetterSell:'-bettersell'}[settings.provider]||'');
+    const attemptStorageKey = 'osuk-pix-attempt-' + id + ({PromissePay:'-promissepay',BetterSell:'-bettersell',BukioPay:'-bukiopay',PurinCash:'-purincash'}[settings.provider]||'');
     restartButton?.addEventListener('click', () => {
       if(submitting||paymentChecking) return;
       rememberPreviousAccess(access);clearTimeout(paymentTimer);
