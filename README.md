@@ -1,58 +1,68 @@
-# OSUK — Site inteiro com PurinCash, pronto para Vercel
+# OSUK — Pix com Torviko
 
-Atualização de domínio (14/11/2026): o painel passou para https://purin.cash/dashboardv2 e as cobranças passam por https://api.purin.cash/v1. Em um projeto existente, mantenha PURINCASH_API_KEY se sua chave continuar válida. Trocar a chave invalida os recibos antigos desta versão.
+## Publicar com uma variável na Vercel
 
-## Só uma variável obrigatória
+1. Envie todo o conteúdo deste projeto para a raiz do repositório privado GitHub: public/, api/, osuk-server/, scripts/, tests/, package.json, package-lock.json, vercel.json e os arquivos de configuração.
+2. Na Vercel, importe o repositório com Root Directory na raiz. vercel.json define instalação, build e Output Directory public. O domínio é reconhecido automaticamente.
+3. Na Torviko, em Desenvolvedores → Chaves de API, gere uma chave de PRODUÇÃO tvk_live_ com somente payments:read e payments:write. Não precisa de permissões para saque, transferência, estorno ou subcontas.
+4. Na Vercel → Settings → Environment Variables → Production, adicione TORVIKO_API_KEY com a chave completa, sem escrever Bearer. Faça Deploy/Redeploy. Nunca envie a chave ao GitHub, config.js ou chat.
+5. Abra /api/health no domínio publicado: provider deve ser Torviko e status configuration_present. Isso comprova presença e prefixo da variável, não a validade da chave nem um pagamento real.
 
-1. Extraia OSUK-PURINCASH-COMPLETO.zip. Envie TODO o conteúdo da pasta OSUK-PURINCASH-PRONTO à raiz de um repositório privado no GitHub. Deve aparecer public/, api/, osuk-server/, scripts/, package.json e vercel.json. Não envie apenas o ZIP nem apenas public/.
-2. Importe o repositório na Vercel. Mantenha Root Directory na raiz. O arquivo vercel.json configura instalação, build e Output Directory public automaticamente. O domínio é reconhecido automaticamente: não precisa editar o código, cadastrar APP_URL ou definir URL de callback.
-3. PurinCash → Equipe & API → Developer API, em https://purin.cash/dashboardv2: gere uma chave de PRODUÇÃO ps_live_. Cadastre-a em PURINCASH_API_KEY nas variáveis de ambiente do projeto Vercel. Cole somente a chave, sem Bearer e sem aspas. Não envie a chave no GitHub, config.js, prints ou chat.
-4. Clique em Deploy. Se a variável foi adicionada depois, faça Redeploy. No domínio publicado, /api/health deve responder provider PurinCash e configuration_present. Isso verifica presença/prefixo da chave, não sua validade ou uma compra real.
+TORVIKO_API_KEY é a única variável obrigatória para NOVAS compras. Conta/recebimento devem estar habilitados na Torviko. Chaves tvk_test_ são bloqueadas nesta loja, pois testes simulados não podem liberar packs reais. O build funciona sem credenciais.
 
-Novas compras dependem somente de PURINCASH_API_KEY, com conta PurinCash apta a cobrar. Não precisa cadastrar produtos na PurinCash, banco, webhook ou credenciais de gateways anteriores. A chave ps_test_ é recusada nesta loja, para impedir que uma confirmação simulada libere packs reais. O build funciona sem chave; o pagamento fica indisponível até cadastrar a chave correta.
+## Conteúdo preservado
 
-## Site preservado
+O site inteiro permanece: oito páginas, imagens, logo animada, favicon, packs, preços, descontos, cronômetro, avaliações, Discord, gráfico de FPS, QR Code/Pix copia e cola, foguete de aprovação e chat com os links de tutorial e download de cada pack.
 
-Todas as 8 páginas, imagens, logo animada, favicon, packs e preços, descontos, cronômetro, avaliações, Discord, gráfico de FPS, formulário de e-mail, Pix, foguete e chat de entrega permanecem. O fluxo continua: escolha do pack → confirmação do e-mail → QR Code e copia e cola → aprovação consultada → Acessar pack → tutorial e download do pack comprado.
+A Torviko exige customer.name e customer.email; por isso o pagamento agora pede nome completo e confirmação do e-mail. Não usamos nome ou CPF fictício. Documento não é coletado: o contrato atual o marca como opcional.
 
-Ultra R$35,90 = 3590 centavos; Valorant R$22,90 = 2290; Completo R$17,90 = 1790. A taxa da plataforma é tratada na conta PurinCash; o pacote cobra o preço informado, sem acrescentar taxa obrigatória da carteira BetterSell.
+## Contrato da integração
 
-## Contrato da API
+- Base fixa: https://api.torviko.com.br/v1.
+- Autenticação: Authorization: Bearer com a chave do servidor.
+- POST /payments envia amount_cents, method PIX, description, customer.name, customer.email e metadata como objeto de strings.
+- Ultra 3590 (R$35,90), Valorant 2290 (R$22,90), Completo 1790 (R$17,90). Todos estão entre R$1,00 e R$500,00, limites documentados; limites menores da conta também se aplicam.
+- Idempotency-Key: osuk- seguido do UUID da compra, guardado antes da primeira chamada. A descrição e o corpo são reconstruídos do recibo criptografado para repetir exatamente a mesma operação.
+- GET /payments/{id} confirma na fonte: só CONFIRMED, livemode true, kind charge, method PIX, moeda BRL, ID/valor/metadata correspondentes, confirmed_at válido e zero centavos devolvidos liberam o pack.
+- CREATED/PENDING_PAYMENT/PROCESSING aguardam; FAILED/CANCELED/EXPIRED bloqueiam. REFUNDED/PARTIALLY_REFUNDED/DISPUTED encerram a entrega. Qualquer divergência ou erro bloqueia a liberação.
+- Mesmo se o POST reaproveitado retornar CONFIRMED, uma nova consulta GET precisa confirmar antes de liberar.
+- pix.copy_paste é o código real do provedor. Geramos a imagem PNG desse código, sem inventar chave Pix nem prazo. expires_at vem da Torviko. Código/vencimento ficam também no recibo protegido para manter o Pix ao recarregar.
 
-Base fixa https://api.purin.cash/v1. Autenticação Authorization: Bearer com a chave do servidor. POST /charges envia valueCents, description, customer.email, customer.externalId e metadata como STRING JSON. Não envia método de pagamento, produto, subconta ou parâmetros de outro gateway. customer.externalId e metadata associam a cobrança ao pedido OSUK, não inventam dados de pagador.
+A tarifa é descontada na carteira conforme a conta/provedor; este pacote não acrescenta tarifa ao preço do pack, não faz saques, não transfere saldo nem cria subcontas.
 
-A resposta de criação precisa ter paymentId psc_, status pending, amountCents correto, currency BRL, environment live, pix.brCode válido e expiresAt. A criação nunca libera o produto. GET /charges/{paymentId} precisa confirmar paid com valor, ID, descrição, cliente e metadata correspondentes. pending aguarda, expired/cancelled cancela e refunded bloqueia; erro ou status desconhecido não libera arquivos. environment sandbox e cobranças simuladas são recusados. Não existe endpoint de simular pagamento neste projeto.
+## Recuperação da tentativa
 
-O QR PNG é calculado localmente a partir do brCode real retornado pela PurinCash. Não geramos chave Pix aleatória, prazo inventado nem confirmação fictícia. O valor embutido no código, quando presente, é conferido. GET /charges/{id} não documenta brCode na resposta: o código e o vencimento são preservados dentro do recibo autenticado e criptografado. Atualizar/reabrir a página com acesso válido conserva o mesmo Pix pendente.
+A Torviko documenta idempotência por 24 horas, por conta e ambiente. O site conserva a identificação e permite repetir a mesma tentativa com o mesmo nome e e-mail. Uma resposta perdida não exige criar outro UUID.
 
-## Tentativas incertas
+Por segurança, o servidor bloqueia POST de rascunhos com 23 horas ou mais, preservando margem antes do vencimento da idempotência. Após esse prazo, a tentativa precisa ser conferida no painel/Discord antes de reiniciar. Recibos que já têm o ID do pagamento continuam consultando por GET por até 30 dias.
 
-POST /charges NÃO documenta idempotência. Por isso o servidor não envia Idempotency-Key nem idempotencyKey inventados e não repete a criação automaticamente. A identificação da tentativa fica salva antes da chamada; depois de receber o ID, usar o mesmo recibo apenas consulta a cobrança.
+Timeout, erro de rede, 409 em processamento, 429 e 5xx permitem nova tentativa com os mesmos dados; aguarde antes de repetir e siga o prazo do provedor. Erros 4xx definitivos impedem repetição cega: o botão Começar nova compra só aparece após orientação para conferir a tentativa. A ação arquiva o acesso anterior e limpa a tentativa, sem criar cobrança por si só.
 
-Se a resposta da criação se perder, o site bloqueia a repetição automática e pede conferência no painel/suporte. Após conferência, Começar nova compra reinicia explicitamente a compra, preservando o acesso anterior, sem criar cobrança por si só. Não associe pedidos pela coincidência do valor. Não há garantia global contra requisições simultâneas feitas fora do fluxo do site; para alto volume, adicione armazenamento persistente e controle de concorrência antes de escalar.
+Esta implementação reduz duplicações no fluxo normal do navegador, mas depende da retenção de idempotência da Torviko. Não promete proteção global ilimitada contra chamadas fora do fluxo do site ou sessões novas.
 
-## Confirmação e limitações
+## Entrega e limitações
 
-Para exigir só uma variável, a página consulta autenticamente a API a cada 60 segundos por até 10 minutos enquanto está visível e oferece Atualizar pagamento manual. Não existe webhook ativo nem banco de dados nesta versão. A PurinCash recomenda usar webhook assinado junto da reconciliação; isso é uma evolução posterior com persistência e segredo do webhook. Não se promete entrega em segundo plano ou por e-mail.
+A página aberta consulta no máximo a cada 60 segundos por até 10 minutos, pausa em segundo plano e oferece Atualizar pagamento. Para manter uma única variável, esta versão usa consulta autenticada, sem banco ou webhook novo. A Torviko recomenda payment.confirmed via webhook assinado; ativá-lo é uma etapa adicional com segredo/persistência. Não há promessa de entrega em segundo plano ou por e-mail.
 
-E-mail identifica a compra e é enviado à PurinCash em customer.email. O conteúdo é entregue no chat. Recibos criptografados osukr1_ ficam em sessionStorage da aba, duram 30 dias e incluem o BR Code da compra; não guardam e-mail em texto. Até 10 acessos anteriores podem ser preservados para consulta. Trocar a chave invalida esses recibos. Perder a sessão exige suporte; não há recuperação por e-mail integrada. Preços do recibo preservam o valor cobrado em pedidos anteriores.
+O pack e o tutorial são exibidos no chat, após confirmação. Nome/e-mail são enviados à Torviko e guardados apenas no recibo criptografado osukt1_; sessionStorage guarda o token opaco, o resumo criptográfico e a identificação da tentativa, não esses dados em texto. O acesso dura 30 dias. Trocar TORVIKO_API_KEY invalida seus recibos; perder a sessão exige suporte. Até dez acessos anteriores podem ser preservados para consulta.
 
-Novas compras usam PurinCash. A consulta de recibos de gateways legados da versão anterior continua disponível se a credencial correspondente estiver configurada. Compras BukioPay continuam no projeto anterior e não são migradas automaticamente. Preserve o projeto anterior se houver clientes com pedidos/acessos dele. Não remova suas chaves anteriores antes de recuperar esses pedidos.
+Consultas de recibos PurinCash/BetterSell/GoatPay anteriores foram mantidas no roteador: conserve as credenciais e, quando necessário, o banco antigo para recuperar essas compras. Novas compras não reutilizam automaticamente um token desses gateways e não dependem das suas credenciais.
 
-O catálogo de tutorial e Drive fica no servidor, por isso o repositório deve ser privado. Links recebidos podem ser compartilhados depois de liberados; não há autenticação própria nos arquivos Drive/YouTube. Após reembolso, novas consultas bloqueiam a entrega, mas não revogam URLs já recebidas. Saques, transferências, assinaturas e subcontas não são usados.
+O repositório deve ser privado: links de Drive/YouTube ficam no catálogo do servidor. Links recebidos podem ser compartilhados e não são revogados por esta aplicação. Reembolsos/disputas bloqueiam novas exibições, mas não retiram URLs já recebidas.
 
-## Erros e diagnóstico
+## Diagnóstico e testes
 
-/api/health: configuration_required pede PURINCASH_API_KEY; production_key_required pede ps_live_. HTTP401 significa chave recusada/revogada; confira validade e se copiou sem aspas. HTTP400 indica dados ou valor mínimo recusado; verifique o mínimo da conta. HTTP403 exige conferir permissões/verificação no painel. HTTP404 indica cobrança não encontrada naquela conta. HTTP429 pede espera. HTTP500/502/503 ou timeout exigem conferência antes de nova cobrança.
+/api/health: configuration_required pede TORVIKO_API_KEY; production_key_required pede tvk_live_. HTTP401 indica chave inválida/revogada/expirada; HTTP403 indica permissões ou bloqueio da conta; 409 idempotency_in_progress pede espera; 422 indica validação/limites/corpo incompatível; 429 pede espera; 503 provider_unavailable indica recebimento indisponível na Torviko.
 
-O corpo de erro da PurinCash é texto livre em error. Não repassamos esse corpo bruto ao cliente nem aos logs, para não expor credenciais/dados pessoais. Logs registram provedor, etapa e HTTP; o suporte deve correlacionar a tentativa no painel por descrição/metadata. O site não resolve falhas internas do serviço ou bloqueios da conta.
+Os logs contêm apenas provedor, operação, HTTP e código estável, sem chave, nome, e-mail, corpo bruto ou recibos. Nunca envie segredos em prints ou no suporte.
 
-## Validação
+npm test roda testes OFFLINE de três packs, nome obrigatório, centavos, QR, idempotência, janela de recuperação, resposta perdida, aprovação GET, estados negativos, ambiente e recibos. npm run build confere páginas/recursos/APIs. Nenhuma cobrança real é criada pelos testes. O funcionamento real depende da conta habilitada e chave válida, após publicar.
 
-Testes offline cobrem três preços, Bearer, QR válido, preservação do Pix em recarga, aprovação por GET, valor/ID/metadata/cliente divergentes, sandbox, expiração, reembolso, recibo adulterado, resposta perdida e bloqueio de repetição. Nenhuma cobrança real foi criada e nenhuma chave foi solicitada. O funcionamento com sua conta ainda precisa ser verificado após publicar e cadastrar a chave.
+## Documentação oficial
 
-Fontes oficiais:
-- https://docs.purin.cash/guias/autenticacao
-- https://docs.purin.cash/api-reference/cobrancas/create-charge
-- https://docs.purin.cash/api-reference/cobrancas/get-charge
-- https://docs.purin.cash/guias/pix
+- https://docs.torviko.com.br/docs/autenticacao
+- https://docs.torviko.com.br/docs/receber
+- https://docs.torviko.com.br/docs/idempotencia
+- https://docs.torviko.com.br/docs/api/criar-cobranca
+- https://docs.torviko.com.br/docs/api/consultar-pagamento
+- https://docs.torviko.com.br/api/v1/openapi.json
