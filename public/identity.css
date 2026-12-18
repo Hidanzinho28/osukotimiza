@@ -5,7 +5,7 @@ body .brand:has(.identity-word),body>header.is-compact .brand:has(.identity-word
 body .brand:has(.identity-word) .brand-logo,body>header.is-compact .brand:has(.identity-word) .brand-logo,
 body .creator-mark .brand-logo {
   display:block;filter:none;width:44px;height:44px;object-fit:contain;flex:none;
-  background:none;aspect-ratio:1;border-radius:30%;box-shadow:0 4px 18px #006bdf40
+  background:none;aspect-ratio:1;border-radius:30%;box-shadow:0 4px 18px #872de740
 }
 body .identity-word {
   display:block;font-family:Inter,Arial,sans-serif;font-size:1.7rem;font-weight:820;
@@ -13,29 +13,29 @@ body .identity-word {
 }
 body .identity-word small {
   display:block;font-size:.47rem;line-height:1.15;letter-spacing:.238em;font-weight:660;
-  color:#b5dfff;margin:4px 0 0 1px
+  color:#dfbeff;margin:4px 0 0 1px
 }
 body .creator-mark .brand-logo{width:106px;height:106px;margin:auto}
-body .member-brand i {border:0;background:transparent url('assets/osuk-rocket.svg') center/contain no-repeat;
+body .member-brand i {border:0;background:transparent url('assets/osuk-rocket.svg?v=55') center/contain no-repeat;
   width:1.65em;height:1.65em;box-shadow:none;transform:none;border-radius:0}
 body .cosmos {
-  background:radial-gradient(ellipse 46% 70% at 58% 20%,#08295888,transparent),
-    radial-gradient(ellipse 56% 75% at 3% 79%,#101844ab,transparent),
-    radial-gradient(ellipse 54% 66% at 102% 42%,#131a50a3,transparent),#03050c
+  background:radial-gradient(ellipse 46% 70% at 58% 20%,#45127888,transparent),
+    radial-gradient(ellipse 56% 75% at 3% 79%,#29104cab,transparent),
+    radial-gradient(ellipse 54% 66% at 102% 42%,#391360a3,transparent),#07040c
 }
-body .cosmos:before,body.home-page .cosmos:before {opacity:.37;filter:hue-rotate(-36deg)}
+body .cosmos:before,body.home-page .cosmos:before {opacity:.37;filter:none}
 body .cosmos:after {opacity:.18}
 .sky-emblem{
   pointer-events:none;position:absolute;left:44%;top:43%;translate:-50% -50%;
   width:clamp(440px,min(57vw,84vh),946px);aspect-ratio:1;
-  opacity:.43;background:center / contain no-repeat url('assets/rocket-glass.webp');
+  opacity:.43;background:center / contain no-repeat url('assets/rocket-glass.webp?v=55');
   transform:perspective(1200px) rotateX(3deg) rotateY(-8deg) rotateZ(-6deg)
 }
 .index-page .sky-emblem{opacity:.62;mask-image:linear-gradient(94deg,#0004 16%,#0007 36%,#000 54%)}
 .sky-emblem:after{
   content:"";display:block;position:absolute;inset:0;
-  background:linear-gradient(120deg,transparent 32%,#4a9bff35 47%,#b2e6ff99 50%,transparent 60%) 100% 0 / 400% 100%;
-  mask:url('assets/rocket-glass.webp') center / contain no-repeat;
+  background:linear-gradient(120deg,transparent 32%,#a149ff35 47%,#e5beff99 50%,transparent 60%) 100% 0 / 400% 100%;
+  mask:url('assets/rocket-glass.webp?v=55') center / contain no-repeat;
   mix-blend-mode:screen
 }
 @keyframes sky-lift {
@@ -61,7 +61,7 @@ body .cosmos:after {opacity:.18}
   .sky-emblem{left:68%;top:34%;width:min(99vw,520px)}
   .index-page .sky-emblem{opacity:.48;mask-image:linear-gradient(90deg,#0004 11%,#000b 60%,#000 85%)}
   .index-page .showcase-copy h1 span{text-shadow:none;background-image:linear-gradient(170deg,#fff,#d5c3ff 77%,#c9aaff)}
-  .index-page .showcase-copy p{text-shadow:0 2px 16px #050617}
+  .index-page .showcase-copy p{text-shadow:0 2px 16px #0e0517}
 }
 @media(max-width:365px){
   body .identity-word{font-size:1.25rem}
@@ -69,6 +69,6 @@ body .cosmos:after {opacity:.18}
 }
 @media(max-width:1024px){body:has(.sky-emblem) .scroll-rocket{display:none!important}}
 @media(min-width:761px) and (max-width:1100px){
-  .index-page .bundle-caption{position:relative;isolation:isolate;text-shadow:0 2px 8px #020515}
-  .index-page .bundle-caption:before{content:"";position:absolute;inset:-30% -26%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#020718de 16%,#03081c99 48%,transparent 74%)}
+  .index-page .bundle-caption{position:relative;isolation:isolate;text-shadow:0 2px 8px #0c0315}
+  .index-page .bundle-caption:before{content:"";position:absolute;inset:-30% -26%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#0d0618de 16%,#11071c99 48%,transparent 74%)}
 }
