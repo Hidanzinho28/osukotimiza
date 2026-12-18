@@ -52,7 +52,7 @@
       if (accessToken) headers.Authorization = 'Bearer ' + accessToken;
       if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
       const response = await fetch(base + route, { method, headers, body: body ? JSON.stringify(body) : undefined,
-        signal: controller.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
+        signal: controller.signal, credentials: 'same-origin', cache: 'no-store', referrerPolicy: 'no-referrer' });
       if (!response.ok) {
         let detail; try { detail = await response.json(); } catch {}
         const stage=route==='/orders/prepare'?'preparar pedido':route==='/orders'?'gerar Pix':'consultar pagamento';

@@ -43,7 +43,7 @@ function createService({env=process.env,fetcher=fetch,clock=Date.now,qrCode}={})
     if(token.length>8007)throw recovery('O acesso retornou dados incompletos. Confira a tentativa no Discord.');
     return token;
   }
-  function open(token){
+  function open(token,fromPrivateShelf=false){
     apiKey();
     try{
       if(typeof token!=='string'||!/^osukt1_[A-Za-z0-9_-]{80,8000}$/.test(token))throw Error();
@@ -54,7 +54,7 @@ function createService({env=process.env,fetcher=fetch,clock=Date.now,qrCode}={})
       if(o.v!==1||!Object.hasOwn(rules.products,o.pack)||!/^osukt_[A-Za-z0-9_-]{43}$/.test(o.id)||!validUUID(o.key)||
         typeof o.email!=='string'||o.email.length>254||typeof o.name!=='string'||o.name.length<3||o.name.length>100||
         !Number.isSafeInteger(o.amountCents)||o.amountCents<100||o.amountCents>50000||
-        !Number.isSafeInteger(o.issuedAt)||o.issuedAt>clock()+60000||!Number.isSafeInteger(o.expiresAt)||o.expiresAt<=clock()||
+        !Number.isSafeInteger(o.issuedAt)||o.issuedAt>clock()+60000||!Number.isSafeInteger(o.expiresAt)||(!fromPrivateShelf&&o.expiresAt<=clock())||
         (o.providerId!==null&&(!validId(o.providerId)||!Number.isFinite(Date.parse(o.pixExpiresAt||''))||!validPix(o.brCode))))throw Error();
       return o;
     }catch{
@@ -143,6 +143,18 @@ function createService({env=process.env,fetcher=fetch,clock=Date.now,qrCode}={})
     if(order.providerId===null)return clientOrder(order,null);
     return clientOrder(order,await request('/payments/'+encodeURIComponent(order.providerId)));
   }
-  return {prepare,createOrder,current};
+  function receipt(token){
+    const order=open(token);
+    if(!order.providerId)return null;
+    return {id:order.id,email:order.email,pack:order.pack,date:order.issuedAt};
+  }
+  // Only called with receipts from the authenticated user's private shelf.
+  async function recheck(storedToken){
+    const order=open(storedToken,true);
+    if(!order.providerId)throw recovery('Este pedido não tem um Pix.');
+    const status=verify(await request('/payments/'+encodeURIComponent(order.providerId)),order);
+    return status==='approved'?{status,accessToken:seal({...order,expiresAt:clock()+86400000})}:{status};
+  }
+  return {prepare,createOrder,current,receipt,recheck};
 }
 module.exports={createService,isTorvikoToken};
