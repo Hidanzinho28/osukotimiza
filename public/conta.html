@@ -13,7 +13,7 @@
   <!-- GOOGLE ANALYTICS: placeholder. Informe o ID em config.js?v=25. Carregamento apenas após consentimento. -->
   <!-- TIKTOK PIXEL: placeholder. Informe o ID em config.js?v=25. Carregamento apenas após consentimento. -->
   <script src="config.js?v=25" defer></script><script src="app.js?v=52" defer></script>
-<link rel="stylesheet" href="visual-system.css?v=41"><script src="visual-motion.js?v=41" defer></script><link rel="stylesheet" href="cosmos.css?v=41"><script src="cosmos.js?v=41" defer></script><link rel="stylesheet" href="store.css?v=52"><script defer src="store.js?v=52"></script></head>
+<link rel="stylesheet" href="visual-system.css?v=41"><script src="visual-motion.js?v=41" defer></script><link rel="stylesheet" href="cosmos.css?v=41"><script src="cosmos.js?v=41" defer></script><link rel="stylesheet" href="store.css?v=52"><script defer src="store.js?v=53"></script><link rel="stylesheet" href="glass.css?v=53"><script defer src="glass.js?v=53"></script></head>
 <body class="home-page conta-page">
 <div class="cosmos" aria-hidden="true"></div>
 
@@ -79,15 +79,23 @@
 <header><a class="brand" href="index.html" aria-label="OSUK OPTIMIZERS, início"><picture class="brand-picture"><source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-osuk-polished-poster.png"><img class="brand-logo" src="assets/logo-osuk-polished.webp" width="900" height="300" alt="OSUK OPTIMIZERS" decoding="async"></picture></a><a class="discord-mobile contact" href="https://discord.gg/X6Vna8y2W2" target="_blank" rel="noopener noreferrer" aria-label="Acessar o Discord"><svg class="icon" aria-hidden="true" focusable="false"><use href="#brand-discord"></use></svg></a><button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="menu-label">Menu</span> <svg class="icon menu-open-icon" aria-hidden="true" focusable="false"><use href="#menu-2"></use></svg><svg class="icon menu-close-icon" aria-hidden="true" focusable="false"><use href="#x"></use></svg></button><nav id="nav" aria-label="Principal"><a href="index.html">Início</a><a href="precos.html">Preços</a><a href="como-funciona.html">Como funciona</a><a href="index.html#historico">Avaliações</a><a href="https://osuk-tune.vercel.app/" class="tune-link" target="_blank" rel="noopener noreferrer">OSUK Tune ↗</a><a href="conta.html" class="button small member-link" aria-current="page">Minha conta</a></nav></header>
 <main tabindex="-1" id="conteudo">
 <section class="member-wrap container">
-<div class="member-art"><p class="eyebrow">OSUK OPTIMIZERS</p><h1>Seus packs. <br>Seu espaço.</h1><p>Entre antes de comprar e use o mesmo e-mail no Pix. Quando o pagamento for aprovado, seu pack e o tutorial ficam disponíveis aqui.</p><ol><li>Crie sua conta</li><li>Escolha seu pack</li><li>Acesse quando quiser</li></ol></div>
+<div class="member-art">
+  <div class="member-brand"><i aria-hidden="true"></i>OSUK</div>
+  <h1>Seus packs em um só lugar</h1>
+  <p>Entre antes de comprar e use o mesmo e‑mail no Pix para guardar seus pedidos.</p>
+  <ol><li>Crie sua conta</li><li>Escolha seu pack</li><li>Acesse os arquivos e o tutorial</li></ol>
+</div>
 <div class="member-form"><p id="account-loading" role="status">Verificando sua conta…</p>
-<div id="auth" hidden><div class="auth-tabs"><button aria-pressed="true">Criar conta</button><button aria-pressed="false">Entrar</button></div>
+<div id="auth" hidden>
 <h2>Criar conta</h2>
+<p class="member-intro">Cadastre-se na loja de packs da OSUK.</p>
 <form id="credentials" method="post" action="/api/account"><label>E-mail<input name="email" required type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label>
-<label>Senha<input name="password" required type="password" minlength="10" maxlength="128" placeholder="Mínimo de 10 caracteres" autocomplete="new-password"></label>
+<div class="secret-field"><label for="secret">Senha</label><input id="secret" aria-describedby="secret-hint" name="password" required type="password" minlength="10" maxlength="128" placeholder="Digite sua senha" autocomplete="new-password">
+<button id="reveal-secret" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="secret">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.1"/><path class="slash" d="M3 3l18 18"/></svg></button></div><small id="secret-hint">Use pelo menos 10 caracteres.</small>
 <label>Confirmar senha<input name="confirm" required type="password" maxlength="128" autocomplete="new-password" placeholder="Repita a senha"></label>
-<p role="status"></p><button class="button">Criar conta →</button></form>
-<p class="fine">Esta conta é da loja de packs. <a href="privacidade.html">Privacidade</a></p></div>
+<p role="status"></p><button class="button">Criar conta</button></form>
+<p class="auth-swap"><span>Já tem conta?</span> <button type="button">Entrar</button></p></div>
 <div id="library" hidden><button class="text-link" id="logout">Sair</button><h2>Meus packs</h2><p id="member-address"></p><a id="continue" class="button" href="precos.html">Ver packs →</a>
 <button class="text-link" id="save" hidden>Salvar pedido desta sessão</button><p role="status"></p><div id="owned"></div><button class="text-link" id="more" hidden>Ver mais pedidos</button><button class="text-link" id="reload">Atualizar pedidos ↻</button></div></div></section>
 </main>

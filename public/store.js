@@ -120,18 +120,39 @@
     }
   }
   if(!$('#auth'))return;
-  const form=$('#credentials'),tabs=[...document.querySelectorAll('.auth-tabs button')],note=$('#library [role=status]');
+  const form=$('#credentials'),swap=$('.auth-swap button'),note=$('#library [role=status]');
   let mode,offset=0;
   function setMode(login){
     mode=login?'login':'register';
     const heading=login?'Entrar':'Criar conta';
-    $('#auth h2').textContent=heading;$('#credentials button').textContent=heading+' →';
-    tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(Boolean(i)===login)));
+    $('#auth h2').textContent=heading;$('#credentials .button').textContent=heading;
+    $('.auth-swap span').textContent=login?'Ainda não tem conta?':'Já tem conta?';
+    swap.textContent=login?'Criar conta':'Entrar';
+    $('.member-intro').textContent=login?'Entre para acessar seus packs e tutoriais.':'Cadastre-se na loja de packs da OSUK.';
+    $('.member-art li').textContent=login?'Entre na sua conta':'Crie sua conta';
+    form.elements.password.type='password';
+    $('#reveal-secret').setAttribute('aria-pressed','false');
+    $('#reveal-secret').setAttribute('aria-label','Mostrar senha');
     form.elements.confirm.disabled=login;form.elements.confirm.parentElement.hidden=login;
     form.elements.password.autocomplete=login?'current-password':'new-password';
     $('#auth [role=status]').textContent='';
   }
-  tabs.forEach((btn,i)=>btn.onclick=()=>setMode(i===1));
+  swap.onclick=()=>{
+    if($('#credentials .button').disabled)return;
+    form.elements.password.value=form.elements.confirm.value='';
+    setMode(mode!=='login');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      $('#auth').animate([{opacity:.35,transform:'perspective(900px) rotateY(-14deg) translateX(8px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+    if($('#auth').getBoundingClientRect().top<84)$('#auth').scrollIntoView({block:'center',behavior:'instant'});
+    form.elements.email.focus({preventScroll:true});
+  };
+  $('#reveal-secret').onclick=e=>{
+    const el=form.elements.password,show=el.type==='password';
+    el.type=show?'text':'password';
+    e.currentTarget.setAttribute('aria-pressed',String(show));
+    e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
+  };
   setMode(params.has('entrar'));
   const states={pending:'Aguardando Pix',approved:'Pagamento aprovado',refunded:'Reembolsado',cancelled:'Cancelado',rejected:'Indisponível',unavailable:'Não foi possível consultar'};
   async function list(append=false){
@@ -183,7 +204,7 @@
   }
   form.onsubmit=async e=>{
     e.preventDefault();
-    const btn=$('#credentials button'),msg=$('#auth [role=status]');
+    const btn=$('#credentials .button'),msg=$('#auth [role=status]');
     if(mode==='register'&&form.elements.password.value!==form.elements.confirm.value){msg.textContent='As senhas não coincidem.';return;}
     btn.disabled=true;msg.textContent='Aguarde…';
     try{const {email}=await api(mode,{email:form.elements.email.value,password:form.elements.password.value});await signed(email);}
