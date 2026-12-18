@@ -194,18 +194,33 @@
     const stage = carousel.querySelector('.review-stage');
     const reviewDialog = $('#review-dialog');
     let current = 0, timer = 0, hovered = false, focused = false, inView = false, suspended = false;
-    let touchStart = null, suppressClickUntil = 0;
+    let touchStart = null, suppressClickUntil = 0, paused = false;
+    const nav = carousel.querySelector('.review-nav');
+    const toggle = nav.querySelector('.review-toggle');
+    const counter = nav.querySelector('.review-index');
+    nav.hidden = false;
+    toggle.hidden = reducedMotion.matches;
+    nav.querySelector('.review-prev').onclick = () => show(current - 1, true);
+    nav.querySelector('.review-next').onclick = () => show(current + 1, true);
+    toggle.onclick = () => {
+      paused = !paused;
+      toggle.setAttribute('aria-label', paused ? 'Retomar apresentação' : 'Pausar apresentação');
+      toggle.querySelector('path').setAttribute('d',paused ? 'M6 4l13 8-13 8z' : 'M8 5v14M16 5v14');
+      schedule();
+    };
     function clearTimer() { clearTimeout(timer); timer = 0; }
     function schedule() {
       clearTimer();
-      if (!reducedMotion.matches && !hovered && !focused && inView && !suspended && !document.hidden && !reviewDialog.open)
+      if (!reducedMotion.matches && !paused && ((!hovered && !focused) || document.activeElement === toggle) && inView && !suspended && !document.hidden && !reviewDialog.open)
         timer = setTimeout(() => show(current + 1), 5200);
     }
     function show(target, announce = false) {
       current = (target + slides.length) % slides.length;
       carousel.dataset.current = String(current);
+      counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
       slides.forEach((slide, index) => {
-        const position = (index - current + slides.length + 3) % slides.length - 3;
+        const half = Math.floor(slides.length / 2);
+        const position = (index - current + slides.length + half) % slides.length - half;
         const visible = Math.abs(position) <= 1;
         slide.style.setProperty('--position', String(position));
         slide.style.setProperty('--scale', position === 0 ? '1' : '.82');
@@ -265,7 +280,7 @@
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) reviewDialog.close();
     });
     document.addEventListener('visibilitychange', schedule);
-    reducedMotion.addEventListener('change', schedule);
+    reducedMotion.addEventListener('change', () => { toggle.hidden = reducedMotion.matches; schedule(); });
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       inView = entries[0].isIntersecting && entries[0].intersectionRatio >= .15;
       if (inView) slides.forEach(slide => { slide.querySelector('img').loading = 'eager'; });
@@ -392,7 +407,7 @@
   const numberSection = $('#numeros');
   const numberCounters = Array.from(document.querySelectorAll('[data-count-to]'));
   const numberFormat = new Intl.NumberFormat('pt-BR');
-  let numberFrame = 0, numberObserver = null, numbersVisible = false;
+  let numberFrame = 0, numberObserver = null, numbersStarted = false;
   function finishNumbers() {
     cancelAnimationFrame(numberFrame); numberFrame = 0;
     numberCounters.forEach(counter => { counter.textContent = numberFormat.format(Number(counter.dataset.countTo)); });
@@ -418,13 +433,14 @@
   }
   function setupNumberCounters() {
     if (!numberSection || !numberCounters.length) return;
-    numberObserver?.disconnect(); numbersVisible = false; finishNumbers();
+    numberObserver?.disconnect(); finishNumbers();
+    if (numbersStarted) return;
     if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
     numberObserver = new IntersectionObserver(entries => {
       const entry = entries[0];
-      // Hysteresis: count on entry, re-arm only after the whole section has left the screen.
-      if (!entry.isIntersecting) { numbersVisible = false; finishNumbers(); return; }
-      if (entry.intersectionRatio >= .3 && !numbersVisible) { numbersVisible = true; startNumbers(); }
+      if (entry.isIntersecting && entry.intersectionRatio >= .3 && !numbersStarted) {
+        numbersStarted = true; numberObserver.disconnect(); startNumbers();
+      }
     }, { threshold: [0, .3] });
     numberObserver.observe(numberSection);
   }

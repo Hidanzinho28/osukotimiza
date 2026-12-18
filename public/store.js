@@ -9,7 +9,7 @@
   if(document.body.classList.contains('index-page')){
     const hash=location.hash;
     if(/^#(packs|diagnostico|pack-ultra|pack-completo|pack-valorant|comparar-packs)$/.test(hash))location.replace('precos.html'+hash);
-    if(/^#(faq|seguranca|osuk|como-funciona|numeros|depoimentos)$/.test(hash))location.replace('como-funciona.html'+hash);
+    if(/^#(faq|seguranca|osuk|como-funciona)$/.test(hash))location.replace('como-funciona.html'+hash);
   }
   function controller(el,step){
     let start;
@@ -184,7 +184,7 @@
     $('#account-loading').hidden=true;$('#auth').hidden=!!email;
     if(!email)return;
     form.reset();
-    if(params.has('avaliar')){location.replace('index.html?avaliar=1#historico');return;}
+    if(params.has('avaliar')){location.replace('index.html?avaliar=1#avaliacoes-tune');return;}
     $('#library').hidden=false;$('#member-address').textContent=email;
     $('.member-art ol').hidden=true;
     $('.member-art h1').textContent='Sua biblioteca';
