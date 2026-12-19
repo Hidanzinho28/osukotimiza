@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="styles.css?v=41"><link rel="stylesheet" href="refinements.css?v=3">
   <!-- GOOGLE ANALYTICS: placeholder. Informe o ID em config.js?v=25. Carregamento apenas após consentimento. -->
   <!-- TIKTOK PIXEL: placeholder. Informe o ID em config.js?v=25. Carregamento apenas após consentimento. -->
-  <script src="config.js?v=25" defer></script><script src="app.js?v=54" defer></script>
-<link rel="stylesheet" href="visual-system.css?v=41"><script src="visual-motion.js?v=41" defer></script><link rel="stylesheet" href="cosmos.css?v=41"><script src="cosmos.js?v=41" defer></script><link rel="stylesheet" href="store.css?v=52"><script defer src="store.js?v=54"></script><link rel="stylesheet" href="glass.css?v=53"><script defer src="glass.js?v=53"></script><link rel="stylesheet" href="showcase.css?v=55"><script defer src="showcase.js?v=53"></script><link rel="icon" type="image/svg+xml" href="assets/osuk-rocket.svg?v=55"><link rel="apple-touch-icon" href="assets/osuk-touch.png?v=55"><link rel="stylesheet" href="identity.css?v=55"><link rel="stylesheet" href="reviews.css?v=55"></head>
+  <script src="config.js?v=25" defer></script><script src="app.js?v=56" defer></script>
+<link rel="stylesheet" href="visual-system.css?v=41"><script src="visual-motion.js?v=41" defer></script><link rel="stylesheet" href="cosmos.css?v=41"><script src="cosmos.js?v=41" defer></script><link rel="stylesheet" href="store.css?v=52"><script defer src="store.js?v=56"></script><link rel="stylesheet" href="glass.css?v=53"><script defer src="glass.js?v=53"></script><link rel="stylesheet" href="showcase.css?v=56"><script defer src="showcase.js?v=53"></script><link rel="icon" type="image/svg+xml" href="assets/osuk-rocket.svg?v=55"><link rel="apple-touch-icon" href="assets/osuk-touch.png?v=55"><link rel="stylesheet" href="identity.css?v=55"><link rel="stylesheet" href="reviews.css?v=56"><link rel="stylesheet" href="play.css?v=56"><script src="play.js?v=56" defer></script></head>
 <body class="home-page index-page">
 <div class="cosmos" aria-hidden="true"><div class="sky-emblem"></div></div>
 
@@ -94,7 +94,7 @@
       <span class="bundle-edge" aria-hidden="true"><b>OSUK</b><span>Ultra Pack</span></span>
       <span class="bundle-face" aria-hidden="true">
        <span class="bundle-brand">OSUK</span>
-       <svg viewBox="0 0 80 96"><defs><linearGradient id="foil-ultra" x2=".37" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#f7eaff"/><stop offset=".49" stop-color="#b4a1ff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#997cff"/></linearGradient></defs><path fill="url(#foil-ultra)" d="M52 4 12 55h22L22 92l48-56H46L62 4Z"/></svg>
+       <img class="bundle-emblem" width="480" height="480" src="assets/pack-ultra.webp" alt="" draggable="false">
        <span class="bundle-title">Ultra<small>Pack</small></span>
       </span>
      </a>
@@ -102,7 +102,7 @@
       <span class="bundle-edge" aria-hidden="true"><b>OSUK</b><span>Valorant Booster</span></span>
       <span class="bundle-face" aria-hidden="true">
        <span class="bundle-brand">OSUK</span>
-       <svg viewBox="0 0 80 96"><defs><linearGradient id="foil-valorant" x2=".37" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#f7eaff"/><stop offset=".49" stop-color="#b4a1ff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#997cff"/></linearGradient></defs><path fill="url(#foil-valorant)" d="M35 8h10v18H35zM35 70h10v18H35zM0 43h18v10H0zM62 43h18v10H62zM40 39a9 9 0 1 0 0 18 9 9 0 1 0 0-18M40 17a31 31 0 1 0 0 62 31 31 0 1 0 0-62M40 25a23 23 0 1 1 0 46 23 23 0 1 1 0-46"/></svg>
+       <img class="bundle-emblem" width="480" height="480" src="assets/pack-valorant.webp" alt="" draggable="false">
        <span class="bundle-title">Valorant<small>Booster</small></span>
       </span>
      </a>
@@ -110,7 +110,7 @@
       <span class="bundle-edge" aria-hidden="true"><b>OSUK</b><span>Pack Completo</span></span>
       <span class="bundle-face" aria-hidden="true">
        <span class="bundle-brand">OSUK</span>
-       <svg viewBox="0 0 80 96"><defs><linearGradient id="foil-completo" x2=".37" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#f7eaff"/><stop offset=".49" stop-color="#b4a1ff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#997cff"/></linearGradient></defs><path fill="url(#foil-completo)" d="M4 21l31-5v29H4zM40 15l36-6v36H40zM4 50h31v29L4 74zM40 50h36v36l-36-6Z"/></svg>
+       <img class="bundle-emblem" width="480" height="480" src="assets/pack-completo.webp" alt="" draggable="false">
        <span class="bundle-title">Pack<small>Completo</small></span>
       </span>
      </a>
@@ -148,18 +148,146 @@
     </article>
   </div>
 
-</section><span id="depoimentos" class="anchor-alias" aria-hidden="true"></span>
-<section class="container section review-section" id="historico" aria-labelledby="reviews-heading"><div class="section-head"><p class="eyebrow">AVALIAÇÕES DOS PACKS</p><h2 id="reviews-heading">O que dizem os jogadores</h2><p class="muted">Resultados e experiências compartilhados pela comunidade OSUK.</p></div><div class="review-carousel" role="region" aria-roledescription="carrossel" aria-label="Avaliações e resultados" data-current="0"><div class="review-stage"><figure class="review-slide is-center" role="group" aria-roledescription="slide" aria-label="1 de 6: yuri" data-name="yuri" style="--position:0;--scale:1" aria-hidden="false"><button type="button" class="review-image-button" data-review="0" aria-label="Ampliar avaliação de yuri" ><span class="review-crop" style="--crop-ratio:924/620;--image-width:138.52813852813853%;--image-left:-19.480519480519483%;--image-top:-9.032258064516128%"><img src="assets/avaliacoes/avaliacao-01.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de yuri. Roblox: relato de 30–40 FPS para 60 FPS limitados."></span></button></figure>
-<figure class="review-slide is-neighbor" role="group" aria-roledescription="slide" aria-label="2 de 6: jP" data-name="jP" style="--position:1;--scale:0.82" aria-hidden="false"><button type="button" class="review-image-button" data-review="1" aria-label="Ver avaliação de jP" ><span class="review-crop" style="--crop-ratio:1079/653;--image-width:118.628359592215%;--image-left:-9.453197405004634%;--image-top:-9.188361408882082%"><img src="assets/avaliacoes/avaliacao-02.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de jP. Relato de 70–90 FPS para 130 FPS, com captura do Valorant."></span></button></figure>
-<figure class="review-slide is-away" role="group" aria-roledescription="slide" aria-label="3 de 6: Gb7" data-name="Gb7" style="--position:2;--scale:0.82" inert aria-hidden="true"><button type="button" class="review-image-button" data-review="2" aria-label="Ver avaliação de Gb7" tabindex="-1"><span class="review-crop" style="--crop-ratio:1082/663;--image-width:118.29944547134936%;--image-left:-9.242144177449168%;--image-top:-5.128205128205128%"><img src="assets/avaliacoes/avaliacao-03.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de Gb7. Relato de até 50 FPS para 240 FPS e elogio ao atendimento."></span></button></figure>
-<figure class="review-slide is-away" role="group" aria-roledescription="slide" aria-label="4 de 6: kamikaze" data-name="kamikaze" style="--position:3;--scale:0.82" inert aria-hidden="true"><button type="button" class="review-image-button" data-review="3" aria-label="Ver avaliação de kamikaze" tabindex="-1"><span class="review-crop" style="--crop-ratio:1155/579;--image-width:110.82251082251082%;--image-left:-5.454545454545454%;--image-top:-13.644214162348877%"><img src="assets/avaliacoes/avaliacao-04.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de kamikaze. Relato de 50–70 FPS para 160 FPS e elogio ao suporte."></span></button></figure>
-<figure class="review-slide is-away" role="group" aria-roledescription="slide" aria-label="5 de 6: gb.zx" data-name="gb.zx" style="--position:4;--scale:0.82" inert aria-hidden="true"><button type="button" class="review-image-button" data-review="4" aria-label="Ver avaliação de gb.zx" tabindex="-1"><span class="review-crop" style="--crop-ratio:1071/627;--image-width:119.51447245564893%;--image-left:-9.803921568627452%;--image-top:-8.931419457735247%"><img src="assets/avaliacoes/avaliacao-05.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de gb.zx. Relato de menos de 80 FPS para mais de 180 FPS."></span></button></figure>
-<figure class="review-slide is-neighbor" role="group" aria-roledescription="slide" aria-label="6 de 6: SENASTROZXLINDOEHMARAVILHOSO" data-name="SENASTROZXLINDOEHMARAVILHOSO" style="--position:-1;--scale:0.82" aria-hidden="false"><button type="button" class="review-image-button" data-review="5" aria-label="Ver avaliação de SENASTROZXLINDOEHMARAVILHOSO" ><span class="review-crop" style="--crop-ratio:1101/649;--image-width:116.25794732061763%;--image-left:-8.174386920980927%;--image-top:-8.166409861325114%"><img src="assets/avaliacoes/avaliacao-06.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de SENASTROZXLINDOEHMARAVILHOSO. Relato de melhora na estabilidade e avaliação de cinco estrelas."></span></button></figure></div><div class="review-nav" hidden>
- <button type="button" class="review-prev" aria-label="Avaliação anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
- <span class="review-index" aria-hidden="true">01 / 06</span>
- <button type="button" class="review-next" aria-label="Próxima avaliação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
- <button type="button" class="review-toggle" aria-label="Pausar apresentação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-</div><p class="visually-hidden review-status" role="status" aria-live="polite"></p></div><p class="review-hint">Toque na avaliação em destaque para ampliar.</p></section>
+</section>
+<section class="container play-tech" aria-labelledby="ajustes">
+  <div class="play-spec">
+    <div class="play-copy">
+      <p class="eyebrow">POR DENTRO DOS PACKS</p>
+      <h2 id="ajustes">O que muda no PC?</h2>
+      <p>Com os arquivos e o tutorial do pack, você ajusta o Windows para que os jogos tenham mais recursos disponíveis.</p>
+      <ul><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Processos em segundo plano</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Plano de energia</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Resposta do mouse e teclado</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Configurações da placa de vídeo</li></ul>
+      <a href="precos.html">Ver os ajustes de cada pack <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+    </div>
+    <div class="play-scan" aria-hidden="true">
+      <div class="play-radar">
+        <div class="play-sweep"></div>
+        <img width="72" height="72" loading="lazy" src="assets/osuk-rocket.svg?v=55" alt="">
+        <span style="--i:0"><svg class="icon" viewBox="0 0 24 24"><use href="#gauge"/></svg><svg class="icon"><use href="#check"/></svg></span>
+        <span style="--i:1"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><svg class="icon"><use href="#check"/></svg></span>
+        <span style="--i:2"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2"/><path d="M6 17v3m4-3v3m4-3v3m4-3v3M7 10v3m5-3v3m5-3v3"/></svg><svg class="icon"><use href="#check"/></svg></span>
+        <span style="--i:3"><svg class="icon" viewBox="0 0 24 24"><use href="#device-desktop"/></svg><svg class="icon"><use href="#check"/></svg></span>
+        <span style="--i:4"><svg class="icon" viewBox="0 0 24 24"><use href="#bolt"/></svg><svg class="icon"><use href="#check"/></svg></span>
+        <span style="--i:5"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v3"/></svg><svg class="icon"><use href="#check"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="play-undo">
+    <ol>
+      <li>Crie um ponto de restauração</li>
+      <li>Aplique um ajuste por vez</li>
+      <li>Teste no seu jogo</li>
+    </ol>
+    <div class="play-copy">
+      <svg class="icon" aria-hidden="true"><use href="#rotate-clockwise"/></svg>
+      <h3>Antes de começar</h3>
+      <p>Faça backup dos arquivos e anote as configurações atuais. Assim, fica mais fácil voltar atrás se algo não funcionar como esperado.</p>
+    </div>
+  </div>
+</section>
+<section class="play-games container" aria-labelledby="medir-fps" id="jogos" hidden>
+  <p class="eyebrow">COMPARADOR DE FPS</p>
+  <h2 id="medir-fps">Quanto mudou no seu jogo?</h2>
+  <p>Escolha o jogo e digite os FPS médios antes e depois dos ajustes.</p>
+  <div class="play-deck" role="group" aria-label="Escolha o jogo">
+    <button type="button" data-slot="0" data-tip="Repita o mesmo trecho de uma demo, com a câmera no mesmo jogador." aria-pressed="true"><img src="assets/games/cs2.webp" loading="lazy" decoding="async" alt=""><span>Counter-Strike 2</span></button>
+    <button type="button" data-slot="1" data-tip="Repita o mesmo treino no estande, com a mesma arma e os mesmos bots." aria-pressed="false"><img src="assets/games/valorant.webp" loading="lazy" decoding="async" alt=""><span>Valorant</span></button>
+    <button type="button" data-slot="2" data-tip="Use o mesmo trecho de um replay, com a mesma câmera e modo gráfico." aria-pressed="false"><img src="assets/games/fortnite.webp" loading="lazy" decoding="async" alt=""><span>Fortnite</span></button>
+    <button type="button" data-slot="3" data-tip="Compare a mesma luta em um replay, com a câmera na mesma posição." aria-pressed="false"><img src="assets/games/lol.webp" loading="lazy" decoding="async" alt=""><span>League of Legends</span></button>
+    <button type="button" data-slot="-2" data-tip="Use o mesmo mundo, trajeto e distância de renderização." aria-pressed="false"><img src="assets/games/minecraft.webp" loading="lazy" decoding="async" alt=""><span>Minecraft</span></button>
+    <button type="button" data-slot="-1" data-tip="Repita o teste de desempenho do jogo com as mesmas opções gráficas." aria-pressed="false"><img src="assets/games/gta.webp" loading="lazy" decoding="async" alt=""><span>GTA V</span></button>
+  </div>
+  <div class="play-tools">
+    <button type="button" aria-label="Jogo anterior"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="play-meter">
+      <div><h3 aria-live="polite">Counter-Strike 2</h3><output aria-live="polite" for="play-before play-after"></output></div>
+      <label>Antes <span aria-hidden="true"></span><input type="text" inputmode="decimal" maxlength="6" id="play-before" aria-label="FPS antes dos ajustes"> FPS</label>
+      <label>Depois <span aria-hidden="true"></span><input type="text" inputmode="decimal" maxlength="6" id="play-after" aria-label="FPS depois dos ajustes"> FPS</label>
+      <small>Exemplo editável</small>
+    </div>
+    <button type="button" aria-label="Próximo jogo"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="play-tip"></p>
+</section>
+<span id="depoimentos" class="anchor-alias" aria-hidden="true"></span>
+<section class="container section review-section" id="historico" aria-labelledby="reviews-heading">
+ <div class="section-head">
+   <div><p class="eyebrow">AVALIAÇÕES DOS PACKS</p><h2 id="reviews-heading">Resultados <span>dos jogadores</span></h2></div>
+   <p class="muted">Capturas enviadas pela comunidade OSUK. O desempenho varia conforme o PC e o jogo.</p>
+ </div>
+ <div class="review-carousel" role="region" aria-label="Resultados compartilhados">
+  <div class="proof-track">
+    <figure class="proof-slide" data-name="yuri">
+      <button type="button" class="review-image-button" data-review="0" aria-label="Ampliar avaliação de yuri">
+        <span class="proof-image" style="--crop-ratio:924/620;--image-width:138.52813852813853%;--image-left:-19.480519480519483%;--image-top:-9.032258064516128%"><img style="width:316.67%;left:-85.56%;top:-217.56%" src="assets/avaliacoes/avaliacao-01.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de yuri. Roblox: relato de 30–40 FPS para 60 FPS limitados."></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>
+      </button>
+      <figcaption>
+        <strong><span>30–40</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> 60 FPS</strong>
+        <p>No Roblox, yuri chegou ao limite de 60 FPS que configurou para o jogo.</p>
+        <div class="proof-author"><span><img src="assets/avaliacoes/avaliacao-01.jpg" style="width:1266.67%;left:-197.78%;top:-93.33%" alt="" loading="lazy"></span>yuri</div>
+      </figcaption>
+    </figure>
+    <figure class="proof-slide" data-name="jP">
+      <button type="button" class="review-image-button" data-review="1" aria-label="Ampliar avaliação de jP">
+        <span class="proof-image" style="--crop-ratio:1079/653;--image-width:118.628359592215%;--image-left:-9.453197405004634%;--image-top:-9.188361408882082%"><img style="width:252.21%;left:-27.43%;top:-84.70%" src="assets/avaliacoes/avaliacao-02.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de jP. Relato de 70–90 FPS para 130 FPS, com captura do Valorant."></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>
+      </button>
+      <figcaption>
+        <strong><span>70–90</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> 130 FPS</strong>
+        <p>jP chegou a 130 FPS no Valorant e mostrou o contador na partida.</p>
+        <div class="proof-author"><span><img src="assets/avaliacoes/avaliacao-02.jpg" style="width:1540.54%;left:-159.46%;top:-97.30%" alt="" loading="lazy"></span>jP</div>
+      </figcaption>
+    </figure>
+    <figure class="proof-slide" data-name="Gb7">
+      <button type="button" class="review-image-button" data-review="2" aria-label="Ampliar avaliação de Gb7">
+        <span class="proof-image" style="--crop-ratio:1082/663;--image-width:118.29944547134936%;--image-left:-9.242144177449168%;--image-top:-5.128205128205128%"><img style="width:309.78%;left:-53.80%;top:-159.02%" src="assets/avaliacoes/avaliacao-03.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de Gb7. Relato de até 50 FPS para 240 FPS e elogio ao atendimento."></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>
+      </button>
+      <figcaption>
+        <strong><span>Até 50</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> 240 FPS</strong>
+        <p>Gb7 destacou o salto nos quadros por segundo e elogiou o atendimento.</p>
+        <div class="proof-author"><span><img src="assets/avaliacoes/avaliacao-03.jpg" style="width:1357.14%;left:-119.05%;top:-92.86%" alt="" loading="lazy"></span>Gb7</div>
+      </figcaption>
+    </figure>
+    <figure class="proof-slide" data-name="kamikaze">
+      <button type="button" class="review-image-button" data-review="3" aria-label="Ampliar avaliação de kamikaze">
+        <span class="proof-image" style="--crop-ratio:1155/579;--image-width:110.82251082251082%;--image-left:-5.454545454545454%;--image-top:-13.644214162348877%"><img style="width:268.87%;left:-141.04%;top:-149.42%" src="assets/avaliacoes/avaliacao-04.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de kamikaze. Relato de 50–70 FPS para 160 FPS e elogio ao suporte."></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>
+      </button>
+      <figcaption>
+        <strong><span>50–70</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> 160 FPS</strong>
+        <p>kamikaze relatou que o jogo passou a manter 160 FPS nas partidas.</p>
+        <div class="proof-author"><span><img src="assets/avaliacoes/avaliacao-04.jpg" style="width:1425.00%;left:-97.50%;top:-114%" alt="" loading="lazy"></span>kamikaze</div>
+      </figcaption>
+    </figure>
+    <figure class="proof-slide" data-name="gb.zx">
+      <button type="button" class="review-image-button" data-review="4" aria-label="Ampliar avaliação de gb.zx">
+        <span class="proof-image" style="--crop-ratio:1071/627;--image-width:119.51447245564893%;--image-left:-9.803921568627452%;--image-top:-8.931419457735247%"><img style="width:150.00%;left:-28.42%;top:-61.95%" src="assets/avaliacoes/avaliacao-05.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de gb.zx. Relato de menos de 80 FPS para mais de 180 FPS."></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>
+      </button>
+      <figcaption>
+        <strong><span>Menos de 80</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> 180+ FPS</strong>
+        <p>gb.zx compartilhou uma captura do jogo com o contador de FPS na tela.</p>
+        <div class="proof-author"><span><img src="assets/avaliacoes/avaliacao-05.jpg" style="width:1239.13%;left:-119.57%;top:-85%" alt="" loading="lazy"></span>gb.zx</div>
+      </figcaption>
+    </figure>
+    <figure class="proof-slide" data-name="SENASTROZXLINDOEHMARAVILHOSO">
+      <button type="button" class="review-image-button" data-review="5" aria-label="Ampliar avaliação de SENASTROZXLINDOEHMARAVILHOSO">
+        <span class="proof-image" style="--crop-ratio:1101/649;--image-width:116.25794732061763%;--image-left:-8.174386920980927%;--image-top:-8.166409861325114%"><img style="width:192.57%;left:-34.46%;top:-122%" src="assets/avaliacoes/avaliacao-06.jpg" width="1280" height="767" loading="lazy" decoding="async" alt="Captura da avaliação de SENASTROZXLINDOEHMARAVILHOSO. Relato de melhora na estabilidade e avaliação de cinco estrelas."></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M4 4l6 6m10 10-6-6"/></svg>
+      </button>
+      <figcaption>
+        <strong>Mais estabilidade</strong>
+        <p>O jogador relatou menos quedas de FPS e deu cinco estrelas para a otimização.</p>
+        <div class="proof-author"><span><img src="assets/avaliacoes/avaliacao-06.jpg" style="width:1583.33%;left:-144.44%;top:-98%" alt="" loading="lazy"></span>SENASTROZXLINDOEHMARAVILHOSO</div>
+      </figcaption>
+    </figure>
+  </div>
+ </div>
+</section>
 <section class="container tune-intro" id="osuk-tune">
  <div><p class="eyebrow">TAMBÉM DA OSUK</p><h2>OSUK <span>Tune</span></h2>
  <p>Veja o que pesa no seu PC, acompanhe o desempenho e escolha os ajustes antes de jogar.</p>
@@ -169,13 +297,21 @@
  <div class="tour-bottom"><div aria-live="polite"><b>Painel de desempenho</b><p>Confira a pontuação do PC e as áreas que merecem atenção.</p></div><div class="pager"><button aria-label="Anterior">←</button><span>1 / 3</span><button aria-label="Próximo">→</button></div></div>
  </div></section>
  <section class="container feedback" id="avaliacoes-tune"><div><p class="eyebrow">COMUNIDADE</p><h2>Avaliações do OSUK Tune</h2></div>
- <button class="button secondary" id="rate">☆ Avaliar o Tune</button>
+ <button class="button secondary" id="rate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.95 5.97 6.6.96-4.78 4.65L17.9 21 12 17.9 6.1 21l1.13-6.42-4.78-4.65 6.6-.96Z"/></svg>Avaliar o Tune</button>
  <div class="feedback-body" aria-live="polite"><p>Carregando avaliações…</p></div></section>
  <dialog id="rating" class="float-panel" aria-labelledby="rating-title"><button class="exit" aria-label="Fechar">×</button><h2 id="rating-title">Avalie o OSUK Tune</h2>
  <form id="rating-form"><p>Escolha uma nota de 1 a 5 para o aspecto que você testou. A avaliação é pública e não exibe seu e-mail.</p>
  <label>O que você usou?<select name="topic"><option>Interface</option><option>Desempenho</option><option>Facilidade de uso</option><option>Estabilidade</option></select></label>
  <fieldset><legend>Sua nota</legend><label><input required type="radio" name="stars" value="1">1 ★</label><label><input required type="radio" name="stars" value="2">2 ★</label><label><input required type="radio" name="stars" value="3">3 ★</label><label><input required type="radio" name="stars" value="4">4 ★</label><label><input required type="radio" name="stars" value="5">5 ★</label></fieldset>
  <p role="status"></p><button class="button">Publicar avaliação</button></form></dialog>
+<section class="container play-cta" aria-labelledby="play-upgrade">
+  <h2 id="play-upgrade">Antes de trocar de PC, ajuste o que você já tem.</h2>
+  <p>Se o jogo engasga, vale conferir o que está rodando em segundo plano e como o Windows usa a energia. Escolha o pack para o seu setup e siga o tutorial em vídeo no seu ritmo.</p>
+  <div>
+    <a class="button" href="precos.html">Quero otimizar meu PC <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+    <a class="button secondary contact" href="https://discord.gg/X6Vna8y2W2" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#brand-discord"/></svg>Tirar dúvidas</a>
+  </div>
+</section>
 </main>
 <div class="scroll-rocket" aria-hidden="true"><svg viewBox="0 0 72 150" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><linearGradient id="rocket-hull" x1="0" x2="1"><stop stop-color="#a98adf"/><stop offset=".45" stop-color="#f3edff"/><stop offset="1" stop-color="#9c72d9"/></linearGradient><linearGradient id="rocket-flame" x2="0" y2="1"><stop stop-color="#e7d7ff"/><stop offset=".4" stop-color="#a468ff"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient></defs><path class="rocket-trail" d="M29 101 Q24 126 36 149 Q48 126 43 101Z" fill="url(#rocket-flame)"/><path d="M22 69 L9 94 L10 108 L25 100M50 69 L63 94 L62 108 L47 100" fill="#7c3aed" stroke="#bf9cf7" stroke-width="1.5"/><path d="M36 7 C20 26 18 51 22 82 L26 99 H46 L50 82 C54 51 52 26 36 7Z" fill="url(#rocket-hull)"/><path d="M36 7 C29 15 24 25 22 36 H50 C48 25 43 15 36 7Z" fill="#7c3aed"/><circle cx="36" cy="53" r="10" fill="#100b1c" stroke="#8d57d9" stroke-width="3"/><circle cx="33" cy="50" r="3" fill="#c6a7fa" opacity=".65"/><path d="M27 99 H45 L43 105 H29Z" fill="#4c286e"/><path d="M36 80V102" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/></svg></div>
 <footer class="container"><div class="footer-main"><a class="brand" href="index.html"><img class="brand-logo" src="assets/osuk-rocket.svg?v=55" width="44" height="44" alt=""><span class="identity-word">OSUK<small>OPTIMIZERS</small></span></a><p>Seu próximo nível começa no setup.<br><span class="muted">Criada por OsuK dev.</span></p><div><a href="privacidade.html">Política de privacidade</a><button class="text-link" id="cookie-settings">Preferências de cookies</button><a class="text-link contact" href="https://discord.gg/X6Vna8y2W2" target="_blank" rel="noopener noreferrer" >Discord</a></div></div><ul class="footer-navigation" aria-label="Explore o site"><li><a href="precos.html">Packs</a></li><li><a href="index.html#historico">Avaliações</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="precos.html#diagnostico">Encontre seu pack</a></li></ul><div class="footer-bottom"><span>© <span id="year">2026</span> OSUK OPTIMIZERS</span><span>Packs digitais · suporte no Discord</span><a class="back-top" href="#conteudo">Voltar ao início ↑</a></div></footer>

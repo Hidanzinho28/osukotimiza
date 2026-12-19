@@ -80,12 +80,35 @@
         const {reviews}=await api('reviews');
         el.replaceChildren();
         if(!reviews.length){el.textContent='Já usou o OSUK Tune? Seja a primeira pessoa a avaliar o aplicativo.';return;}
-        for(const item of reviews){
-          const card=document.createElement('article'),stars=document.createElement('b'),label=document.createElement('p');
-          stars.textContent='★'.repeat(item.stars)+'☆'.repeat(5-item.stars);
-          stars.setAttribute('aria-label',item.stars+' de 5 estrelas');
-          label.textContent=item.topic;card.append(stars,label);el.append(card);
+        const format = value => value.toFixed(1).replace('.', ',');
+        const average = items => items.reduce((sum,item) => sum + item.stars,0) / items.length;
+        const mean = average(reviews);
+        const summary = document.createElement('div');
+        summary.className = 'tune-mean';
+        const score = document.createElement('strong');
+        score.textContent = format(mean);
+        const stars = document.createElement('span');
+        stars.textContent = '★★★★★';
+        stars.setAttribute('aria-hidden','true');
+        stars.style.setProperty('--fill',mean * 20 + '%');
+        const total = document.createElement('span');
+        total.textContent = reviews.length === 1 ? '1 avaliação' : reviews.length + ' avaliações';
+        summary.append(score,stars,total);
+        summary.setAttribute('aria-label','Média de ' + format(mean) + ' de 5 estrelas em ' + total.textContent);
+        summary.setAttribute('role','img');
+        const topics = document.createElement('dl');
+        topics.className = 'tune-topics';
+        for (const topic of new Set(reviews.map(item => item.topic))) {
+          const group = reviews.filter(item => item.topic === topic);
+          const value = average(group);
+          const row = document.createElement('div');
+          const title = document.createElement('dt'), number = document.createElement('dd');
+          title.textContent = topic;
+          number.textContent = format(value) + ' / 5';
+          row.style.setProperty('--score',value * 20 + '%');
+          row.append(title,number); topics.append(row);
         }
+        el.append(summary,topics);
       }catch{el.textContent='As avaliações estão temporariamente indisponíveis.';}
     }
     ratings();

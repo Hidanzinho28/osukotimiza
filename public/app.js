@@ -187,91 +187,56 @@
   $('#cookie-accept')?.addEventListener('click', () => saveConsent('accepted'));
   $('#cookie-reject')?.addEventListener('click', () => saveConsent('rejected'));
   $('#cookie-settings')?.addEventListener('click', () => { banner.hidden = false; }); loadTracking();
-  // Centered carousel with neighboring screenshots always visible.
+  // Keyboard users and readers requesting reduced motion see a fixed gallery.
   const carousel = $('.review-carousel');
-  if (carousel) {
-    const slides = Array.from(carousel.querySelectorAll('.review-slide'));
-    const stage = carousel.querySelector('.review-stage');
+  const track = carousel?.querySelector('.proof-track');
+  if (track) {
     const reviewDialog = $('#review-dialog');
-    let current = 0, timer = 0, hovered = false, focused = false, inView = false, suspended = false;
-    let touchStart = null, suppressClickUntil = 0, paused = false;
-    const nav = carousel.querySelector('.review-nav');
-    const toggle = nav.querySelector('.review-toggle');
-    const counter = nav.querySelector('.review-index');
-    nav.hidden = false;
-    toggle.hidden = reducedMotion.matches;
-    nav.querySelector('.review-prev').onclick = () => show(current - 1, true);
-    nav.querySelector('.review-next').onclick = () => show(current + 1, true);
-    toggle.onclick = () => {
-      paused = !paused;
-      toggle.setAttribute('aria-label', paused ? 'Retomar apresentação' : 'Pausar apresentação');
-      toggle.querySelector('path').setAttribute('d',paused ? 'M6 4l13 8-13 8z' : 'M8 5v14M16 5v14');
-      schedule();
-    };
-    function clearTimer() { clearTimeout(timer); timer = 0; }
+    let timer, motion, inView = false, hovered = false, touching = false;
     function schedule() {
-      clearTimer();
-      if (!reducedMotion.matches && !paused && ((!hovered && !focused) || document.activeElement === toggle) && inView && !suspended && !document.hidden && !reviewDialog.open)
-        timer = setTimeout(() => show(current + 1), 5200);
+      clearTimeout(timer);
+      const grid = reducedMotion.matches || !!track.querySelector(':focus-visible');
+      if (!reviewDialog.open) carousel.classList.toggle('auto-roll', !grid);
+      if (grid || !inView || document.hidden || reviewDialog.open) {
+        motion?.cancel();
+        motion = null;
+        return;
+      }
+      if (!motion && !hovered && !touching) timer = setTimeout(advance, 5400);
     }
-    function show(target, announce = false) {
-      current = (target + slides.length) % slides.length;
-      carousel.dataset.current = String(current);
-      counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
-      slides.forEach((slide, index) => {
-        const half = Math.floor(slides.length / 2);
-        const position = (index - current + slides.length + half) % slides.length - half;
-        const visible = Math.abs(position) <= 1;
-        slide.style.setProperty('--position', String(position));
-        slide.style.setProperty('--scale', position === 0 ? '1' : '.82');
-        slide.classList.toggle('is-center', position === 0);
-        slide.classList.toggle('is-neighbor', Math.abs(position) === 1);
-        slide.classList.toggle('is-away', !visible);
-        slide.inert = !visible;
-        slide.setAttribute('aria-hidden', String(!visible));
-        const button = slide.querySelector('button');
-        button.tabIndex = visible ? 0 : -1;
-        button.setAttribute('aria-label', (position === 0 ? 'Ampliar' : 'Ver') + ' avaliação de ' + slide.dataset.name);
-      });
-      if (announce) carousel.querySelector('.review-status').textContent = slides[current].getAttribute('aria-label');
-      schedule();
+    function advance() {
+      const first = track.firstElementChild;
+      const distance = first.nextElementSibling.offsetLeft - first.offsetLeft;
+      motion = track.animate([{transform:'translateX(0)'},{transform:'translateX(-' + distance + 'px)'}],
+        {duration:720,easing:'cubic-bezier(.22,.76,.2,1)'});
+      motion.onfinish = () => {
+        track.append(first);
+        motion = null;
+        schedule();
+      };
     }
-    slides.forEach((slide, index) => slide.querySelector('button').addEventListener('click', () => {
-      if (Date.now() < suppressClickUntil) return;
-      if (index !== current) { show(index, true); return; }
-      const image = slide.querySelector('img');
+    track.addEventListener('click', event => {
+      const button = event.target.closest('.review-image-button');
+      if (!button) return;
+      const preview = button.querySelector('.proof-image');
+      const image = preview.querySelector('img');
       const full = $('#review-full-image');
       full.src = image.src; full.alt = image.alt;
-      const crop = $('#review-full-crop');
-      crop.setAttribute('style', slide.querySelector('.review-crop').getAttribute('style'));
-      $('#review-full-caption').textContent = image.alt + ' Resultados individuais; o ganho depende do setup.';
-      clearTimer(); reviewDialog.showModal();
-    }));
-    carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
-    carousel.addEventListener('pointerleave', () => { hovered = false; schedule(); });
-    carousel.addEventListener('focusin', () => { focused = true; schedule(); });
-    carousel.addEventListener('focusout', () => { queueMicrotask(() => { focused = carousel.contains(document.activeElement); schedule(); }); });
-    carousel.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault(); show(current + (event.key === 'ArrowRight' ? 1 : -1), true);
-        slides[current].querySelector('button').focus({ preventScroll: true });
-      }
+      $('#review-full-crop').setAttribute('style', preview.getAttribute('style'));
+      $('#review-full-caption').textContent = image.alt;
+      reviewDialog.showModal();
+      schedule();
     });
-    stage.addEventListener('touchstart', event => {
-      touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-      clearTimer();
-    }, { passive: true });
-    stage.addEventListener('touchend', event => {
-      if (touchStart) {
-        const touch = event.changedTouches[0], dx = touch.clientX - touchStart.x, dy = touch.clientY - touchStart.y;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          suppressClickUntil = Date.now() + 600; show(current + (dx < 0 ? 1 : -1), true);
-        }
-      }
-      touchStart = null; schedule();
-    }, { passive: true });
-    stage.addEventListener('touchcancel', () => { touchStart = null; schedule(); }, { passive: true });
+    carousel.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse' && !hovered) { hovered = true; schedule(); }
+    });
+    carousel.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    carousel.addEventListener('touchstart', () => { touching = true; schedule(); }, {passive:true});
+    for (const type of ['touchend', 'touchcancel']) {
+      carousel.addEventListener(type, () => { touching = false; schedule(); }, {passive:true});
+    }
+    carousel.addEventListener('focusin', schedule);
+    carousel.addEventListener('focusout', () => queueMicrotask(schedule));
     $('.review-modal-close').addEventListener('click', () => reviewDialog.close());
     reviewDialog.addEventListener('close', schedule);
     reviewDialog.addEventListener('click', event => {
@@ -280,16 +245,14 @@
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) reviewDialog.close();
     });
     document.addEventListener('visibilitychange', schedule);
-    reducedMotion.addEventListener('change', () => { toggle.hidden = reducedMotion.matches; schedule(); });
-    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-      inView = entries[0].isIntersecting && entries[0].intersectionRatio >= .15;
-      if (inView) slides.forEach(slide => { slide.querySelector('img').loading = 'eager'; });
-      schedule();
-    }, { threshold: [0,.15] }) : null;
-    if (observer) observer.observe(carousel); else inView = true;
-    window.addEventListener('pagehide', () => { suspended = true; clearTimer(); observer?.disconnect(); });
-    window.addEventListener('pageshow', () => { suspended = false; observer?.observe(carousel); schedule(); });
-    show(0);
+    reducedMotion.addEventListener('change', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        schedule();
+      }).observe(carousel);
+    } else inView = true;
+    schedule();
   }
 
   // Launch only after downward scroll. Passive input + one frame per update.
