@@ -19,19 +19,19 @@ body .creator-mark .brand-logo{width:106px;height:106px;margin:auto}
 body .member-brand i {border:0;background:transparent url('assets/osuk-rocket.svg?v=55') center/contain no-repeat;
   width:1.65em;height:1.65em;box-shadow:none;transform:none;border-radius:0}
 body .cosmos {
-  background:radial-gradient(ellipse 46% 70% at 58% 20%,#45127888,transparent),
-    radial-gradient(ellipse 56% 75% at 3% 79%,#29104cab,transparent),
-    radial-gradient(ellipse 54% 66% at 102% 42%,#391360a3,transparent),#07040c
+  background:radial-gradient(ellipse 46% 70% at 58% 20%,#35125d59,transparent),
+    radial-gradient(ellipse 56% 75% at 3% 79%,#1d0b3270,transparent),
+    radial-gradient(ellipse 54% 66% at 102% 42%,#2b104969,transparent),#040207
 }
-body .cosmos:before,body.home-page .cosmos:before {opacity:.37;filter:none}
-body .cosmos:after {opacity:.18}
+body .cosmos:before,body.home-page .cosmos:before {opacity:.18;filter:none}
+body .cosmos:after {opacity:.08}
 .sky-emblem{
   pointer-events:none;position:absolute;left:44%;top:43%;translate:-50% -50%;
   width:clamp(440px,min(57vw,84vh),946px);aspect-ratio:1;
-  opacity:.43;background:center / contain no-repeat url('assets/rocket-glass.webp?v=55');
+  opacity:.31;background:center / contain no-repeat url('assets/rocket-glass.webp?v=55');
   transform:perspective(1200px) rotateX(3deg) rotateY(-8deg) rotateZ(-6deg)
 }
-.index-page .sky-emblem{opacity:.62;mask-image:linear-gradient(94deg,#0004 16%,#0007 36%,#000 54%)}
+.index-page .sky-emblem{opacity:.46;mask-image:linear-gradient(94deg,#0004 16%,#0007 36%,#000 54%)}
 .sky-emblem:after{
   content:"";display:block;position:absolute;inset:0;
   background:linear-gradient(120deg,transparent 32%,#a149ff35 47%,#e5beff99 50%,transparent 60%) 100% 0 / 400% 100%;
@@ -59,7 +59,7 @@ body .cosmos:after {opacity:.18}
 }
 @media(max-width:760px){
   .sky-emblem{left:68%;top:34%;width:min(99vw,520px)}
-  .index-page .sky-emblem{opacity:.48;mask-image:linear-gradient(90deg,#0004 11%,#000b 60%,#000 85%)}
+  .index-page .sky-emblem{opacity:.34;mask-image:linear-gradient(90deg,#0004 11%,#000b 60%,#000 85%)}
   .index-page .showcase-copy h1 span{text-shadow:none;background-image:linear-gradient(170deg,#fff,#d5c3ff 77%,#c9aaff)}
   .index-page .showcase-copy p{text-shadow:0 2px 16px #0e0517}
 }

@@ -202,7 +202,7 @@
         motion = null;
         return;
       }
-      if (!motion && !hovered && !touching) timer = setTimeout(advance, 5400);
+      if (!motion && !hovered && !touching) timer = setTimeout(advance, 4000);
     }
     function advance() {
       const first = track.firstElementChild;
