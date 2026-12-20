@@ -131,7 +131,7 @@
   .shelf-empty{display:grid;justify-items:center;text-align:center;gap:12px}
   #library .shelf-actions>*{width:100%}
   #library #owned article{display:grid;grid-template-columns:auto 1fr;padding:12px;gap:12px}
-  #library #owned article button{grid-column:1/-1}
+  #library #owned article :is(button,a){grid-column:1/-1}
   #library #owned p{font-size:.83rem}
   .dash-extras{grid-template-columns:1fr;gap:13px}
 }

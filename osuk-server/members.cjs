@@ -3,6 +3,7 @@ const crypto=require('node:crypto');
 const derive=require('node:util').promisify(crypto.scrypt);
 const {PaymentError}=require('./payment-rules.cjs');
 const blob=require('@vercel/blob');
+const catalog=require('./fulfillment-catalog.json');
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 const random=()=>crypto.randomBytes(32).toString('hex');
 const cookie='__Host-osuk';
@@ -180,7 +181,7 @@ function members(db=storage,service=require('./torviko-commerce.cjs').createServ
     }
     if(deleting){
       setCookie(res,'');
-      await Promise.all([db.remove(sessionKey(req)),db.remove('shelves/'+uid),
+      await Promise.all([db.remove(sessionKey(req)),db.remove('shelves/'+uid),db.remove('grants/'+uid),
         change('tune/ratings',rows=>rows?.some(x=>x.uid===uid)?rows.filter(x=>x.uid!==uid):rows)]);
       return {ok:true};
     }
@@ -197,6 +198,16 @@ function members(db=storage,service=require('./torviko-commerce.cjs').createServ
       return [{id:info.id,pack:info.pack,date:info.date,token},...s];
     });
     return {saved:true};
+  }
+  // A private, staff-issued grant is independent of Pix. Never accept a UID,
+  // grant or entitlement from the request, including during pagination.
+  async function giftsFor(uid){
+    const grant=(await db.read('grants/'+uid))?.value;
+    if(!grant || grant.uid!==uid || !Array.isArray(grant.packs))return [];
+    return Object.keys(catalog).filter(pack=>grant.packs.includes(pack)).map(pack=>{
+      const {tutorialUrl,downloadUrl}=catalog[pack];
+      return {pack,tutorialUrl,downloadUrl};
+    });
   }
   async function handle(req,res,body){
     const action=body?.action;
@@ -220,7 +231,7 @@ function members(db=storage,service=require('./torviko-commerce.cjs').createServ
         try{status=(await service.recheck(token)).status;}catch{}
         return {id,pack,date,status};
       }));
-      return {orders,more:shelf.length>offset+6};
+      return {orders,more:shelf.length>offset+6,gifts:await giftsFor(user.uid)};
     }
     if(action==='access'){
       const item=shelf.find(x=>x.id===body.id);

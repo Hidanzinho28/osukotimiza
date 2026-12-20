@@ -8,7 +8,7 @@ window.osukDashboard = async ({email, params, api, pack, titles}) => {
   const reload = $('#reload'), more = $('#more'), owned = $('#owned'), save = $('#save');
   let profile = {email, name:'', photo:'', createdAt:null};
   let editing, pendingPhoto, busy = false;
-  let history = false, loading = false, orders = [];
+  let history = false, loading = false, orders = [], gifts = [];
   const actions = {
     name:['Alterar nome','setName'], photo:['Alterar foto','setPhoto'],
     email:['Alterar e-mail','changeEmail'], password:['Alterar senha','changePassword'],
@@ -184,12 +184,30 @@ window.osukDashboard = async ({email, params, api, pack, titles}) => {
     }
     return card;
   }
+  function giftCard(gift) {
+    const card = element('article'), details = element('div');
+    details.append(element('h3',titles[gift.pack]),element('p','Cortesia da OSUK'));
+    card.append(emblem(gift.pack),details);
+    for (const [label,url,style] of [
+      ['Assistir tutorial',gift.tutorialUrl,'account-btn'],
+      ['Baixar pack',gift.downloadUrl,'account-btn account-primary']
+    ]) {
+      const link = element('a',label,style);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label',label+' · '+titles[gift.pack]);
+      card.append(link);
+    }
+    return card;
+  }
   function renderOrders() {
     $('#my-packs').setAttribute('aria-pressed',String(!history));
     $('#history').setAttribute('aria-pressed',String(history));
     const rows = history ? orders : orders.filter(order=>order.status==='approved');
-    owned.replaceChildren(...rows.map(orderCard));
-    if (rows.length) return;
+    const complimentary = history ? [] : gifts.map(giftCard);
+    owned.replaceChildren(...complimentary,...rows.map(orderCard));
+    if (owned.childElementCount) return;
     const area = element('div',null,'shelf-empty'), art = element('div'), description = element('div');
     art.append(...['completo','ultra','valorant'].map(emblem));
     const heading = orders.length ? 'Nenhum pack liberado nesta lista' : (history?'Nenhum pedido vinculado':'Sua biblioteca está vazia');
@@ -206,11 +224,13 @@ window.osukDashboard = async ({email, params, api, pack, titles}) => {
     if (!orders.length) owned.replaceChildren(element('p','Consultando pedidos…'));
     try {
       const result = await api('library',{offset:append?orders.length:0});
+      gifts = result.gifts || [];
       orders = append ? [...orders,...result.orders] : result.orders;
       more.hidden = !result.more;
       renderOrders();
     } catch (error) {
-      if (!orders.length) owned.replaceChildren();
+      gifts = [];
+      owned.replaceChildren();
       orderNote.textContent = error.message;
     } finally {
       loading = reload.disabled = more.disabled = false;
