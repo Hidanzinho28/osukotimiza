@@ -4,7 +4,7 @@ const {PaymentError}=require('../osuk-server/payment-rules.cjs');
 const {members}=require('../osuk-server/members.cjs');
 module.exports=wrap('POST',async(req,res)=>{
   sameOrigin(req);
-  const body=await jsonBody(req);
+  const body=await jsonBody(req,65536);
   try{reply(res,200,await members().handle(req,res,body));}
   catch(error){
     if(error instanceof PaymentError)throw error;

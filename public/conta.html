@@ -10,7 +10,7 @@
   <!-- GOOGLE ANALYTICS: placeholder. Informe o ID em config.js?v=25. Carregamento apenas após consentimento. -->
   <!-- TIKTOK PIXEL: placeholder. Informe o ID em config.js?v=25. Carregamento apenas após consentimento. -->
   <script src="config.js?v=25" defer></script><script src="app.js?v=57" defer></script>
-<link rel="stylesheet" href="visual-system.css?v=41"><script src="visual-motion.js?v=41" defer></script><link rel="stylesheet" href="cosmos.css?v=41"><script src="cosmos.js?v=41" defer></script><link rel="stylesheet" href="store.css?v=52"><script defer src="store.js?v=54"></script><link rel="stylesheet" href="glass.css?v=57"><script defer src="glass.js?v=53"></script><link rel="icon" type="image/svg+xml" href="assets/osuk-rocket.svg?v=55"><link rel="apple-touch-icon" href="assets/osuk-touch.png?v=55"><link rel="stylesheet" href="identity.css?v=57"></head>
+<link rel="stylesheet" href="visual-system.css?v=41"><script src="visual-motion.js?v=41" defer></script><link rel="stylesheet" href="cosmos.css?v=41"><script src="cosmos.js?v=41" defer></script><link rel="stylesheet" href="store.css?v=52"><script defer src="account.js?v=58"></script><script defer src="store.js?v=58"></script><link rel="stylesheet" href="glass.css?v=57"><script defer src="glass.js?v=53"></script><link rel="icon" type="image/svg+xml" href="assets/osuk-rocket.svg?v=55"><link rel="apple-touch-icon" href="assets/osuk-touch.png?v=55"><link rel="stylesheet" href="identity.css?v=57"><link rel="stylesheet" href="account.css?v=58"></head>
 <body class="home-page conta-page">
 <div class="cosmos" aria-hidden="true"><div class="sky-emblem"></div></div>
 
@@ -93,8 +93,100 @@
 <label>Confirmar senha<input name="confirm" required type="password" maxlength="128" autocomplete="new-password" placeholder="Repita a senha"></label>
 <p role="status"></p><button class="button">Criar conta</button></form>
 <p class="auth-swap"><span>Já tem conta?</span> <button type="button">Entrar</button></p></div>
-<div id="library" hidden><button class="text-link" id="logout">Sair</button><h2>Meus packs</h2><p id="member-address"></p><a id="continue" class="button" href="precos.html">Ver packs →</a>
-<button class="text-link" id="save" hidden>Salvar pedido desta sessão</button><p role="status"></p><div id="owned"></div><button class="text-link" id="more" hidden>Ver mais pedidos</button><button class="text-link" id="reload">Atualizar pedidos ↻</button></div></div></section>
+</div></section>
+<section id="library" hidden aria-labelledby="dashboard-title">
+  <div class="dash-head">
+    <h1 id="dashboard-title">Minha conta</h1>
+    <button type="button" class="account-btn" id="logout"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5"/></svg> Sair</button>
+  </div>
+  <section class="dash-card profile-card" aria-label="Perfil">
+    <div class="identity-row">
+      <button type="button" id="profile-picture" data-edit="photo" aria-label="Alterar foto" title="Alterar foto">
+        <span id="initials" aria-hidden="true"></span><img id="avatar-photo" width="86" height="86" alt="" hidden>
+        <span class="photo-edit"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm13 5.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg></span>
+      </button>
+      <div><h2 id="profile-name"></h2><p id="member-address"></p><p id="member-date" hidden></p></div>
+    </div>
+    <div class="profile-actions">
+      <button type="button" data-edit="name" class="account-btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg> Alterar nome</button>
+      <button type="button" data-edit="email" class="account-btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm0 1 9 6 9-6"/></svg> Alterar e-mail</button>
+      <button type="button" data-edit="password" class="account-btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5Zm7 5v2"/></svg> Alterar senha</button>
+      <a class="account-btn contact" href="https://discord.gg/X6Vna8y2W2" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v4a5 5 0 0 1-5 5h-3M3 12h4v6H5a2 2 0 0 1-2-2Zm18 0h-4v6h3"/></svg> Suporte</a>
+    </div>
+    <p id="profile-note" role="status"></p>
+  </section>
+  <section class="dash-card shelf" aria-label="Biblioteca">
+    <div class="shelf-nav">
+      <div role="group" aria-label="Filtrar pedidos">
+        <button type="button" id="my-packs" aria-pressed="true">Meus packs</button>
+        <button type="button" id="history" aria-pressed="false">Histórico</button>
+      </div>
+      <button type="button" id="reload" aria-label="Atualizar pedidos" title="Atualizar pedidos"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#rotate-clockwise"/></svg> <span>Atualizar</span></button>
+    </div>
+    <div id="owned" aria-live="polite"></div>
+    <p id="order-note" role="status"></p>
+    <button type="button" id="more" class="account-btn" hidden>Carregar mais pedidos</button>
+    <div class="shelf-actions">
+      <a id="continue" class="account-btn account-primary" href="precos.html">Ver packs <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+      <button type="button" id="save" class="account-btn" hidden>Salvar pedido desta sessão</button>
+    </div>
+  </section>
+  <div class="dash-extras">
+    <section class="dash-card">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#download"/></svg><h2>OSUK Tune</h2>
+      <p>Conheça o aplicativo para acompanhar o desempenho do PC e ajustar o Windows.</p>
+      <a href="https://osuk-tune.vercel.app/" class="account-btn" target="_blank" rel="noopener noreferrer">Conhecer o Tune <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+    </section>
+    <section class="dash-card">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v4a5 5 0 0 1-5 5h-3M3 12h4v6H5a2 2 0 0 1-2-2Zm18 0h-4v6h3"/></svg><h2>Precisa de ajuda?</h2>
+      <p>Fale com a equipe sobre o pagamento, o acesso aos arquivos ou a instalação.</p>
+      <a class="account-btn contact" href="https://discord.gg/X6Vna8y2W2" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#brand-discord"/></svg> Entrar no Discord</a>
+    </section>
+  </div>
+  <details class="dash-card delete-panel">
+    <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></svg> Excluir conta <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+    <p>Você perderá o perfil e o acesso aos packs pela conta. A exclusão é permanente e não gera reembolso.</p>
+    <button type="button" data-edit="delete" class="account-btn danger">Excluir minha conta</button>
+  </details>
+</section>
+<dialog id="profile-dialog" aria-labelledby="edit-heading">
+  <button id="edit-close" aria-label="Fechar" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><use href="#x"/></svg></button>
+  <h2 id="edit-heading"></h2>
+  <form id="edit-form" method="post" action="/api/account">
+    <div id="edit-fields"></div>
+    <p role="status"></p>
+    <div class="edit-controls">
+      <button type="button" id="edit-cancel" class="account-btn">Cancelar</button>
+      <button type="submit" class="account-btn account-primary">Salvar</button>
+    </div>
+  </form>
+</dialog>
+<template id="edit-name">
+  <label>Nome de exibição<input name="name" autocomplete="nickname" maxlength="40" placeholder="Como quer ser chamado?"></label>
+  <small>Deixe em branco para voltar a usar o nome do seu e-mail.</small>
+</template>
+<template id="edit-email">
+  <p>Seus pedidos continuarão nesta conta. Use o novo e-mail nas próximas compras e ao entrar.</p>
+  <label>Novo e-mail<input name="email" required type="email" maxlength="254" autocomplete="email"></label>
+</template>
+<template id="edit-password">
+  <label>Nova senha<input name="newPassword" required type="password" minlength="10" maxlength="128" autocomplete="new-password"></label>
+  <small>Use de 10 a 128 caracteres.</small>
+  <label>Confirmar nova senha<input name="repeat" required type="password" minlength="10" maxlength="128" autocomplete="new-password"></label>
+</template>
+<template id="edit-current">
+  <label>Senha atual<input name="password" required type="password" maxlength="128" autocomplete="current-password"></label>
+</template>
+<template id="edit-photo">
+  <div class="edit-photo"><img alt="Prévia da foto" width="120" height="120" hidden><span aria-hidden="true"></span></div>
+  <label>Escolher imagem<input name="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <small>JPG, PNG ou WebP de até 8 MB. A foto será recortada no centro.</small>
+  <button type="button" class="account-btn danger" id="remove-photo">Remover foto</button>
+</template>
+<template id="edit-delete">
+  <p>Seu perfil será excluído de forma permanente. Você perderá o acesso aos packs pela conta. Isso não gera reembolso e não pode ser desfeito.</p>
+  <label>Digite <b>EXCLUIR</b> para confirmar<input name="confirm" required autocomplete="off" pattern="EXCLUIR" spellcheck="false"></label>
+</template>
 </main>
 <div class="scroll-rocket" aria-hidden="true"><svg viewBox="0 0 72 150" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><linearGradient id="rocket-hull" x1="0" x2="1"><stop stop-color="#a98adf"/><stop offset=".45" stop-color="#f3edff"/><stop offset="1" stop-color="#9c72d9"/></linearGradient><linearGradient id="rocket-flame" x2="0" y2="1"><stop stop-color="#e7d7ff"/><stop offset=".4" stop-color="#a468ff"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient></defs><path class="rocket-trail" d="M29 101 Q24 126 36 149 Q48 126 43 101Z" fill="url(#rocket-flame)"/><path d="M22 69 L9 94 L10 108 L25 100M50 69 L63 94 L62 108 L47 100" fill="#7c3aed" stroke="#bf9cf7" stroke-width="1.5"/><path d="M36 7 C20 26 18 51 22 82 L26 99 H46 L50 82 C54 51 52 26 36 7Z" fill="url(#rocket-hull)"/><path d="M36 7 C29 15 24 25 22 36 H50 C48 25 43 15 36 7Z" fill="#7c3aed"/><circle cx="36" cy="53" r="10" fill="#100b1c" stroke="#8d57d9" stroke-width="3"/><circle cx="33" cy="50" r="3" fill="#c6a7fa" opacity=".65"/><path d="M27 99 H45 L43 105 H29Z" fill="#4c286e"/><path d="M36 80V102" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/></svg></div>
 <footer class="container"><div class="footer-main"><a class="brand" href="index.html"><img class="brand-logo" src="assets/osuk-rocket.svg?v=55" width="44" height="44" alt=""><span class="identity-word">OSUK<small>OPTIMIZERS</small></span></a><p>Seu próximo nível começa no setup.<br><span class="muted">Criada por OsuK dev.</span></p><div><a href="privacidade.html">Política de privacidade</a><button class="text-link" id="cookie-settings">Preferências de cookies</button><a class="text-link contact" href="https://discord.gg/X6Vna8y2W2" target="_blank" rel="noopener noreferrer" >Discord</a></div></div><ul class="footer-navigation" aria-label="Explore o site"><li><a href="precos.html">Packs</a></li><li><a href="index.html#historico">Avaliações</a></li><li><a href="como-funciona.html">Como funciona</a></li><li><a href="precos.html#diagnostico">Encontre seu pack</a></li></ul><div class="footer-bottom"><span>© <span id="year">2026</span> OSUK OPTIMIZERS</span><span>Packs digitais · suporte no Discord</span><a class="back-top" href="#conteudo">Voltar ao início ↑</a></div></footer>

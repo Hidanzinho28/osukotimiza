@@ -48,34 +48,145 @@ function members(db=storage,service=require('./torviko-commerce.cjs').createServ
     const token=(req.headers.cookie||'').match(/(?:^|;\s*)__Host-osuk=([a-f0-9]{64})(?:;|$)/)?.[1];
     return token?'sessions/'+digest(token):null;
   }
-  async function session(req){
+  // Existing accounts have credentials in users/<email digest>. After the first
+  // edit, one record per stable UID governs credentials and session validity.
+  const emailKey=email=>'users/'+digest(email);
+  const profileKey=uid=>'profiles/'+uid;
+  const validEmail=email=>email.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const cleanEmail=email=>typeof email==='string'?email.trim().toLowerCase():'';
+  const validPassword=p=>typeof p==='string' && p.length>=10 && p.length<=128;
+  const hashPassword=(password,salt)=>derive(password,salt,64,{N:32768,r:8,p:3,maxmem:64*1024*1024});
+  const conflict=()=>fail(409,'Sua conta foi atualizada. Atualize a página e tente novamente.');
+  const taken=()=>fail(409,'Não foi possível usar esse e-mail. Confira o endereço ou entre na conta existente.');
+  async function account(email,uid){
+    const key=emailKey(email);
+    const record=await db.read(profileKey(uid));
+    if(record)return record.value.key===key ? record : null;
+    const legacy=(await db.read(key))?.value;
+    if(legacy?.uid!==uid || !legacy.hash)return null;
+    return {value:{...legacy,key}};
+  }
+  async function session(req,withProfile=false){
     const key=sessionKey(req);
     const user=key&&(await db.read(key))?.value;
-    return user&&user.until>Date.now()?user:null;
+    if(!user||user.until<=Date.now())return null;
+    const record=await account(user.email,user.uid);
+    if(!record||record.value.revision!==user.revision)return null;
+    return withProfile?{...user,record}:{uid:user.uid,email:user.email};
   }
   function setCookie(res,id){
     res.setHeader('Set-Cookie',cookie+'='+id+'; Path=/; Max-Age='+(id?lifetime:0)+'; Secure; HttpOnly; SameSite=Lax');
   }
+  async function signIn(res,email,uid,revision){
+    const id=random();
+    const info={email,uid,revision,until:Date.now()+lifetime*1000};
+    if(!await db.write('sessions/'+digest(id),info))fail(503,'Tente entrar novamente.');
+    setCookie(res,id);
+    return {email};
+  }
   async function auth(req,res,body){
-    const email=typeof body.email==='string'?body.email.trim().toLowerCase():'', pass=body.password;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||typeof pass!=='string'||pass.length<10||pass.length>128)
-      fail(400,'Confira o e-mail e use uma senha de 10 a 128 caracteres.');
+    const email=cleanEmail(body.email), pass=body.password;
+    if(!validEmail(email)||!validPassword(pass))fail(400,'Confira o e-mail e use uma senha de 10 a 128 caracteres.');
     const ip=String(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||'local').split(',')[0];
     await throttle('ip:'+ip,25);
     await throttle('login:'+email,10);
-    const key='users/'+digest(email), signup=body.action==='register';
-    const old=(await db.read(key))?.value;
-    const salt=old?.salt||random();
-    const hash=await derive(pass,salt,64,{N:32768,r:8,p:3,maxmem:64*1024*1024});
-    let uid=old?.uid;
+    const key=emailKey(email), signup=body.action==='register';
+    const entry=await db.read(key);
+    const uid=entry?.value.uid;
+    const current=uid&&!signup?(await account(email,uid))?.value:null;
+    const salt=current?.salt||random();
+    const hash=await hashPassword(pass,salt);
     if(signup){
-      uid=random();
-      if(old||!await db.write(key,{uid,salt,hash:hash.toString('hex')}))fail(409,'Não foi possível cadastrar esse e-mail. Se já tem conta, use Entrar.');
-    }else if(!old||!crypto.timingSafeEqual(hash,Buffer.from(old.hash,'hex')))fail(401,'E-mail ou senha incorretos.');
-    const id=random();
-    if(!await db.write('sessions/'+digest(id),{email,uid,until:Date.now()+lifetime*1000}))fail(503,'Tente entrar novamente.');
-    setCookie(res,id);
-    return {email};
+      const newId=random();
+      const initial={uid:newId,salt,hash:hash.toString('hex'),createdAt:new Date().toISOString()};
+      if(uid||!await db.write(key,initial,entry?.etag))taken();
+      return signIn(res,email,newId);
+    }
+    if(!current||!crypto.timingSafeEqual(hash,Buffer.from(current.hash,'hex')))fail(401,'E-mail ou senha incorretos.');
+    return signIn(res,email,uid,current.revision);
+  }
+  function profile(email,data){
+    return {email,name:data.name||'',photo:data.photo||'',createdAt:data.createdAt||null};
+  }
+  function checkPhoto(photo){
+    if(photo==='')return;
+    const prefix='data:image/jpeg;base64,';
+    if(typeof photo==='string' && photo.length<=60000 && photo.startsWith(prefix)){
+      const encoded=photo.slice(prefix.length);
+      const bytes=Buffer.from(encoded,'base64');
+      if(bytes.length>64 && bytes.toString('base64')===encoded &&
+        bytes.readUIntBE(0,3)===0xffd8ff && bytes.readUInt16BE(bytes.length-2)===0xffd9)return;
+    }
+    fail(400,'Escolha outra foto. A imagem precisa estar em JPEG e caber no perfil.');
+  }
+  async function edit(req,res,user,body){
+    const {uid,email,record}=user;
+    const current=record.value;
+    const next={...current};
+    const {action,password}=body;
+    const sensitive=['changeEmail','changePassword','deleteAccount'].includes(action);
+    let address=email, reservation;
+    const old=await db.read(current.key);
+    if(old?.value.uid!==uid)conflict();
+    if(sensitive){
+      await throttle('security:'+uid,10);
+      if(!validPassword(password)||!crypto.timingSafeEqual(await hashPassword(password,current.salt),Buffer.from(current.hash,'hex')))
+        fail(403,'Confira a senha atual.');
+      next.revision=random();
+    }else await throttle('profile:'+uid,30);
+    switch(action){
+      case 'setName':
+        if(typeof body.name!=='string'||body.name.trim().length>40||/[\x00-\x1f\x7f]/.test(body.name))
+          fail(400,'Use até 40 caracteres em uma linha.');
+        next.name=body.name.trim();break;
+      case 'setPhoto':
+        checkPhoto(body.photo);
+        next.photo=body.photo;break;
+      case 'changePassword':
+        if(!validPassword(body.newPassword)||password===body.newPassword)
+          fail(400,'Escolha uma senha diferente de 10 a 128 caracteres.');
+        next.salt=random();
+        next.hash=(await hashPassword(body.newPassword,next.salt)).toString('hex');
+        break;
+      case 'changeEmail': {
+        address=cleanEmail(body.email);
+        if(!validEmail(address)||address===email)fail(400,'Informe um novo e-mail válido.');
+        next.key=emailKey(address);
+        const dest=await db.read(next.key);
+        if(dest?.value.uid&&dest.value.uid!==uid)taken();
+        reservation=random();
+        if(!await db.write(next.key,{uid,reservation},dest?.etag))taken();
+        break;
+      }
+      case 'deleteAccount':
+        if(body.confirm!=='EXCLUIR')fail(400,'Digite EXCLUIR para confirmar.');
+        break;
+      default: fail(400,'Opção indisponível.');
+    }
+    // A stale session must never overwrite a newer profile. An e-mail index
+    // grants no access until the matching UID record has committed.
+    const deleting=action==='deleteAccount';
+    if(!await db.write(profileKey(uid),deleting?{deleted:true}:next,record.etag)){
+      if(reservation){
+        const winning=await db.read(profileKey(uid));
+        const dest=await db.read(next.key);
+        if(winning?.value.key!==next.key && dest?.value.reservation===reservation)
+          await db.write(next.key,{vacant:true},dest.etag);
+      }
+      conflict();
+    }
+    if(deleting||address!==email||old.value.hash){
+      await db.write(current.key,deleting||address!==email?{vacant:true}:{uid},old.etag);
+    }
+    if(deleting){
+      setCookie(res,'');
+      await Promise.all([db.remove(sessionKey(req)),db.remove('shelves/'+uid),
+        change('tune/ratings',rows=>rows?.some(x=>x.uid===uid)?rows.filter(x=>x.uid!==uid):rows)]);
+      return {ok:true};
+    }
+    if(!sensitive)return profile(email,next);
+    await db.remove(sessionKey(req));
+    return signIn(res,address,uid,next.revision);
   }
   async function save(user,token){
     // Only accept an authenticated Torviko receipt, never a client-supplied order ID or payment status.
@@ -95,20 +206,11 @@ function members(db=storage,service=require('./torviko-commerce.cjs').createServ
       if(key)await db.remove(key);
       return {ok:true};
     }
-    if(action==='reviews'){
-      const rows=(await db.read('tune/ratings'))?.value||[];
-      return {reviews:rows.map(({stars,topic})=>({stars,topic}))};
-    }
-    const user=await session(req);
+    const user=await session(req,true);
     if(action==='me')return {email:user?.email||null};
     if(!user)fail(401,'Entre na sua conta para continuar.');
-    if(action==='rate'){
-      const {stars,topic}=body;
-      if(!Number.isInteger(stars)||stars<1||stars>5||!['Interface','Desempenho','Facilidade de uso','Estabilidade'].includes(topic))fail(400,'Escolha uma nota e uma categoria.');
-      await throttle('rate:'+user.uid,8);
-      await change('tune/ratings',(rows=[])=>[{uid:user.uid,stars,topic},...rows.filter(x=>x.uid!==user.uid)].slice(0,100));
-      return {ok:true};
-    }
+    if(action==='profile')return profile(user.email,user.record.value);
+    if(['setName','setPhoto','changeEmail','changePassword','deleteAccount'].includes(action))return edit(req,res,user,body);
     if(action==='save')return save(user,(req.headers.authorization||'').replace(/^Bearer /,''));
     const shelf=(await db.read('shelves/'+user.uid))?.value||[];
     if(action==='library'){

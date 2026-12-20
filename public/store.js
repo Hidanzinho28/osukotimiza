@@ -73,58 +73,6 @@
     if(!response.ok)throw Error(data.error||'Tente novamente em instantes.');
     return data;
   }
-  if($('#rate')){
-    async function ratings(){
-      const el=$('.feedback-body');
-      try{
-        const {reviews}=await api('reviews');
-        el.replaceChildren();
-        if(!reviews.length){el.textContent='Já usou o OSUK Tune? Seja a primeira pessoa a avaliar o aplicativo.';return;}
-        const format = value => value.toFixed(1).replace('.', ',');
-        const average = items => items.reduce((sum,item) => sum + item.stars,0) / items.length;
-        const mean = average(reviews);
-        const summary = document.createElement('div');
-        summary.className = 'tune-mean';
-        const score = document.createElement('strong');
-        score.textContent = format(mean);
-        const stars = document.createElement('span');
-        stars.textContent = '★★★★★';
-        stars.setAttribute('aria-hidden','true');
-        stars.style.setProperty('--fill',mean * 20 + '%');
-        const total = document.createElement('span');
-        total.textContent = reviews.length === 1 ? '1 avaliação' : reviews.length + ' avaliações';
-        summary.append(score,stars,total);
-        summary.setAttribute('aria-label','Média de ' + format(mean) + ' de 5 estrelas em ' + total.textContent);
-        summary.setAttribute('role','img');
-        const topics = document.createElement('dl');
-        topics.className = 'tune-topics';
-        for (const topic of new Set(reviews.map(item => item.topic))) {
-          const group = reviews.filter(item => item.topic === topic);
-          const value = average(group);
-          const row = document.createElement('div');
-          const title = document.createElement('dt'), number = document.createElement('dd');
-          title.textContent = topic;
-          number.textContent = format(value) + ' / 5';
-          row.style.setProperty('--score',value * 20 + '%');
-          row.append(title,number); topics.append(row);
-        }
-        el.append(summary,topics);
-      }catch{el.textContent='As avaliações estão temporariamente indisponíveis.';}
-    }
-    ratings();
-    $('#rate').onclick=async()=>{
-      try{
-        if(!(await api('me')).email){location.href='conta.html?avaliar=1';return;}
-        $('#rating').showModal();
-      }catch(e){$('.feedback-body').textContent=e.message;}
-    };
-    if(params.has('avaliar'))$('#rate').click();
-    $('#rating-form').onsubmit=async e=>{
-      e.preventDefault();const form=e.currentTarget;
-      try{await api('rate',{stars:Number(form.elements.stars.value),topic:form.elements.topic.value});$('#rating').close();await ratings();}
-      catch(error){form.querySelector('[role=status]').textContent=error.message;}
-    };
-  }
   if($('#account-checkout')){
     const link=$('#account-checkout');
     link.href=authLink;
@@ -143,8 +91,8 @@
     }
   }
   if(!$('#auth'))return;
-  const form=$('#credentials'),swap=$('.auth-swap button'),note=$('#library [role=status]');
-  let mode,offset=0;
+  const form=$('#credentials'),swap=$('.auth-swap button');
+  let mode;
   function setMode(login){
     mode=login?'login':'register';
     const heading=login?'Entrar':'Criar conta';
@@ -177,53 +125,14 @@
     e.currentTarget.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
   };
   setMode(params.has('entrar'));
-  const states={pending:'Aguardando Pix',approved:'Pagamento aprovado',refunded:'Reembolsado',cancelled:'Cancelado',rejected:'Indisponível',unavailable:'Não foi possível consultar'};
-  async function list(append=false){
-    $('#more').hidden=true;
-    if(!append){offset=0;$('#owned').replaceChildren();}
-    $('#reload').disabled=true;
-    try{
-      const result=await api('library',{offset});
-      for(const row of result.orders){
-        const card=document.createElement('article'),title=document.createElement('b'),label=document.createElement('p');
-        title.textContent=titles[row.pack];label.textContent=new Date(row.date).toLocaleDateString('pt-BR')+' · '+states[row.status];
-        card.append(title,label);
-        if(row.status==='approved'){
-          const go=document.createElement('button');go.className='button';go.textContent='Acessar pack →';
-          go.onclick=async()=>{
-            go.disabled=true;
-            try{const r=await api('access',{id:row.id});location.href='entrega.html?pack='+r.pack+'#acesso='+r.accessToken;}
-            catch(e){label.textContent=e.message;go.disabled=false;}
-          };card.append(go);
-        }
-        $('#owned').append(card);
-      }
-      offset+=result.orders.length;
-      if(!offset)$('#owned').textContent='Nenhum pedido vinculado por enquanto.';
-      $('#more').hidden=!result.more;
-    }catch(e){note.textContent=e.message;}finally{$('#reload').disabled=false;}
-  }
   async function signed(email){
-    $('#account-loading').hidden=true;$('#auth').hidden=!!email;
+    $('#account-loading').hidden=true;
+    $('#auth').hidden=!!email;
     if(!email)return;
     form.reset();
-    if(params.has('avaliar')){location.replace('index.html?avaliar=1#avaliacoes-tune');return;}
-    $('#library').hidden=false;$('#member-address').textContent=email;
-    $('.member-art ol').hidden=true;
-    $('.member-art h1').textContent='Sua biblioteca';
-    $('.member-art p:last-of-type').textContent='Abra um pedido aprovado para encontrar os arquivos e o vídeo de instalação no chat.';
-    let receipt;
-    try{receipt=sessionStorage.getItem('osuk-delivery-access');}catch{}
-    if(pack&&!params.has('salvar')){$('#continue').textContent='Continuar com '+titles[pack]+' →';$('#continue').href='pagamento.html?pack='+pack;}
-    if(receipt?.startsWith('osukt1_')){
-      $('#save').hidden=false;
-      $('#save').onclick=async()=>{
-        try{await api('save',{},receipt);note.textContent='Pedido vinculado.';$('#save').hidden=true;await list();}
-        catch(e){note.textContent=e.message;}
-      };
-      if(params.has('salvar'))return $('#save').onclick().then(()=>{if(!$('#save').hidden)return list();});
-    }
-    await list();
+    $('.member-wrap').hidden=true;
+    $('#library').hidden=false;
+    await window.osukDashboard({email,params,api,pack,titles});
   }
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -232,14 +141,6 @@
     btn.disabled=true;msg.textContent='Aguarde…';
     try{const {email}=await api(mode,{email:form.elements.email.value,password:form.elements.password.value});await signed(email);}
     catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}
-  };
-  $('#reload').onclick=()=>list();$('#more').onclick=()=>list(true);
-  $('#logout').onclick=async()=>{
-    try{
-      await api('logout');
-      try{for(const key of Object.keys(sessionStorage))if(/^osuk-(delivery-access|previous-purchase-accesses|pix-attempt-)/.test(key))sessionStorage.removeItem(key);}catch{}
-      location.replace('conta.html?entrar=1');
-    }catch(e){note.textContent=e.message;}
   };
   api('me').then(r=>signed(r.email)).catch(e=>{$('#account-loading').textContent=e.message;$('#auth').hidden=false;});
 })();

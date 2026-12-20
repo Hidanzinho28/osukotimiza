@@ -68,17 +68,6 @@
   .proof-slide:hover{border-color:#dfadff96;transform:translateY(-4px)}
   .proof-slide:hover .proof-image img{transform:scale(1.05)}
 }
-#avaliacoes-tune{scroll-margin-top:110px;gap:26px;background:radial-gradient(ellipse at 0 100%,#67328b49,transparent 65%),var(--glass)}
-#avaliacoes-tune h2{margin-bottom:0}
-#rate svg{width:1.1em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round}
-#avaliacoes-tune .feedback-body{display:flex;align-items:center;gap:clamp(28px,5vw,70px);padding-top:24px;overflow:visible}
-.tune-mean{display:grid;grid-template-columns:auto auto;align-items:center;line-height:1.1;column-gap:18px;color:#d6cae5;font-size:.9rem}
-.tune-mean strong{grid-row:span 2;color:white;font-size:clamp(3rem,4.6vw,4.2rem);letter-spacing:-.065em;font-weight:650}
-.tune-mean span:first-of-type{font-size:1.35rem;letter-spacing:.055em;color:transparent;background:linear-gradient(90deg,#d8b5ff var(--fill),#736184 var(--fill));background-clip:text}
-.tune-topics{margin:0;display:grid;gap:17px;flex:1}
-.tune-topics>div{display:grid;gap:8px;grid-template-columns:1fr auto;font-weight:560;font-size:.95rem}
-.tune-topics dd{color:#ddc2ff;margin:0;font-variant-numeric:tabular-nums}
-.tune-topics>div:after{content:"";grid-column:1/-1;height:6px;border-radius:4px;background:linear-gradient(90deg,#9453f4,#e2baff var(--score),#d4b6ff2e var(--score))}
 @media(max-width:990px){
   .review-section .review-carousel{--columns:2}
   .review-section>.section-head{display:block}
@@ -91,10 +80,6 @@
   #numeros .impact-icon{width:32px;height:32px;border-radius:10px;padding:6px}
   #numeros .impact-number{font-size:clamp(1.32rem,5.75vw,2.1rem)}
   #numeros .impact-stat h3{font-size:clamp(.76rem,2.95vw,.92rem)}
-  #avaliacoes-tune{grid-template-columns:100%;gap:18px}
-  #avaliacoes-tune .feedback-body{flex-direction:column;align-items:stretch;gap:22px;padding-top:18px}
-  .tune-mean{align-self:start}
-  #avaliacoes-tune #rate{grid-row:3;justify-self:stretch}
 }
 @media(max-width:659px){
   .review-section .review-carousel{--columns:1}

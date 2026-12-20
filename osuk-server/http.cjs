@@ -12,8 +12,8 @@ function sameOrigin(req) {
   if(origin!==new URL('https://'+host).origin)throw new PaymentError(403,'Origem da compra não autorizada.');
 }
 async function rawBody(req,limit=65536) {const chunks=[];let size=0;for await(const chunk of req) {const buffer=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);size+=buffer.length;if(size>limit) throw new PaymentError(413,'Requisição muito grande.');chunks.push(buffer);}return Buffer.concat(chunks);}
-async function jsonBody(req) {
+async function jsonBody(req,limit=4096) {
   if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')) throw new PaymentError(415,'Envie os dados em JSON.');
-  try {const body=req.body;if(body && typeof body==='object' && !Buffer.isBuffer(body)) {if(Buffer.byteLength(JSON.stringify(body))>4096) throw new PaymentError(413,'Requisição muito grande.');return body;}const raw=body!=null?String(body):(await rawBody(req,4096)).toString('utf8');if(Buffer.byteLength(raw)>4096) throw new PaymentError(413,'Requisição muito grande.');return JSON.parse(raw);} catch(error) {if(error instanceof PaymentError) throw error;throw new PaymentError(400,'Dados de compra inválidos.');}
+  try {const body=req.body;if(body && typeof body==='object' && !Buffer.isBuffer(body)) {if(Buffer.byteLength(JSON.stringify(body))>limit) throw new PaymentError(413,'Requisição muito grande.');return body;}const raw=body!=null?String(body):(await rawBody(req,limit)).toString('utf8');if(Buffer.byteLength(raw)>limit) throw new PaymentError(413,'Requisição muito grande.');return JSON.parse(raw);} catch(error) {if(error instanceof PaymentError) throw error;throw new PaymentError(400,'Dados de compra inválidos.');}
 }
 module.exports={reply,wrap,sameOrigin,rawBody,jsonBody};
