@@ -381,10 +381,10 @@
     if (reducedMotion.matches || document.hidden) { finishNumbers(); return; }
     numberCounters.forEach(counter => { counter.textContent = '0'; });
     numberSection.dataset.countState = 'running';
-    const started = performance.now(), duration = 1900;
+    const started = performance.now(), duration = 4000;
     function tick(now) {
       const progress = Math.min(1, Math.max(0, (now - started) / duration));
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased = progress * progress * (3 - 2 * progress);
       numberCounters.forEach(counter => {
         const value = numberFormat.format(Math.floor(Number(counter.dataset.countTo) * eased));
         if (counter.textContent !== value) counter.textContent = value;
@@ -410,7 +410,7 @@
   reducedMotion.addEventListener('change', setupNumberCounters);
   document.addEventListener('visibilitychange', () => { if (document.hidden) finishNumbers(); });
   window.addEventListener('pagehide', () => { numberObserver?.disconnect(); finishNumbers(); });
-  window.addEventListener('pageshow', setupNumberCounters);
+  window.addEventListener('pageshow', event => { if (event.persisted) setupNumberCounters(); });
   setupNumberCounters();
 
 })();
